@@ -1,0 +1,44 @@
+{
+  "model": "ETS(A,N,A), seasonal period 4",
+  "train": "2023Q4-2026Q3",
+  "smoothing": {
+    "alpha": 0.0001,
+    "gamma": 0.0001
+  },
+  "holdout": {
+    "train": "2023Q4-2025Q3",
+    "test": "2025Q4-2026Q3",
+    "n": 4,
+    "ets_mape": 2.8669,
+    "naive_mape": 4.043,
+    "outside_80": 2
+  },
+  "forecast": [
+    {
+      "quarter": "2026Q4",
+      "mean_mt": 88.3596,
+      "lower_80": 85.8541,
+      "upper_80": 90.8651
+    },
+    {
+      "quarter": "2027Q1",
+      "mean_mt": 69.3899,
+      "lower_80": 66.8844,
+      "upper_80": 71.8953
+    },
+    {
+      "quarter": "2027Q2",
+      "mean_mt": 82.8174,
+      "lower_80": 80.312,
+      "upper_80": 85.3229
+    },
+    {
+      "quarter": "2027Q3",
+      "mean_mt": 91.2427,
+      "lower_80": 88.7372,
+      "upper_80": 93.7482
+    }
+  ],
+  "target_mt_per_year": 340,
+  "q1_2027_mine_factor": 0.8164
+}

@@ -7,3 +7,4 @@ pytest
 pyyaml
 openpyxl
 pulp>=3,<4
+statsmodels

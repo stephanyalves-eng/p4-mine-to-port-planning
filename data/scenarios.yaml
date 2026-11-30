@@ -26,3 +26,8 @@ port_expansion:
   description: Port PO1 capacity rises from 180 to 210 Mt per year.
   port: PO1
   add_mt_per_year: 30
+
+ets_q1_2027:
+  label: ETS forecast, 1Q27
+  description: First quarter of 2027 as forecast by ETS; mines run at forecast / average quarter.
+  season: forecast_q1_2027   # reports/tables/forecast.json, q1_2027_mine_factor

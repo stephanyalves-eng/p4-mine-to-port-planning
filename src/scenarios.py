@@ -4,6 +4,7 @@ Usage: python -m src.scenarios   # writes reports/tables/scenarios.csv
 """
 
 import copy
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,7 @@ from src.network import fob_prices, load_network
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS_YAML = ROOT / "data" / "scenarios.yaml"
 TABLE_CSV = ROOT / "reports" / "tables" / "scenarios.csv"
+FORECAST_JSON = ROOT / "reports" / "tables" / "forecast.json"
 
 KNOWN_KEYS = {
     "label",
@@ -43,6 +45,10 @@ def apply_scenario(net: dict, spec: dict) -> tuple[dict, float]:
     season = 1.0
     if spec.get("season") == "q1_seasonal_factor":
         season = net["calibration"]["q1_seasonal_factor"]
+    elif spec.get("season") == "forecast_q1_2027":
+        season = json.loads(FORECAST_JSON.read_text())["q1_2027_mine_factor"]
+    elif "season" in spec:
+        raise ValueError(f"unknown season reference {spec['season']!r}")
     if "rail_days_lost" in spec:
         days = spec["days_in_month"]
         out["railway"]["capacity"] *= (days - spec["rail_days_lost"]) / days

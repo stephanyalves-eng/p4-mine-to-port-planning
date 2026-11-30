@@ -149,3 +149,17 @@ def test_readme_scenario_text_matches_the_saved_table(net):
     ]
     for text in expected:
         assert text in section, text
+
+
+def test_ets_scenario_uses_the_saved_forecast_factor(net, specs):
+    forecast = json.loads((ROOT / "reports" / "tables" / "forecast.json").read_text())
+    _, season = apply_scenario(net, specs["ets_q1_2027"])
+    assert season == forecast["q1_2027_mine_factor"]
+
+
+def test_readme_ets_scenario_sentence_matches_the_table():
+    t = pd.read_csv(ROOT / "reports" / "tables" / "scenarios.csv").set_index("key")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    ets = abs(t.loc["ets_q1_2027", "margin_change_pct"])
+    rain = abs(t.loc["rain_q1", "margin_change_pct"])
+    assert f"margin falls {ets:.1f}% against {rain:.1f}%" in readme
