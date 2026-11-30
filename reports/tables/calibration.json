@@ -1,0 +1,21 @@
+{
+  "first_quarter": "2023Q4",
+  "last_quarter": "2026Q3",
+  "n_quarters": 12,
+  "annual_mt": {
+    "2024": 327.674,
+    "2025": 336.074
+  },
+  "q1_factor": {
+    "2024": 0.8646,
+    "2025": 0.8054
+  },
+  "q1_factor_mean": 0.835,
+  "ytd_2026_mt": 242.284,
+  "ytd_2026_quarters": 3,
+  "guidance_2026_mt": {
+    "low": 335.0,
+    "high": 345.0,
+    "mid": 340.0
+  }
+}
