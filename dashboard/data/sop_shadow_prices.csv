@@ -1,0 +1,85 @@
+key,scenario,constraint,kind,shadow_usd_t,binding
+base,Base month,mine M1,mine,70.3714,True
+base,Base month,mine M2,mine,42.8571,True
+base,Base month,mine M3,mine,0.0,False
+base,Base month,plant P1,plant,0.0,True
+base,Base month,plant P2,plant,0.0,False
+base,Base month,rail,rail,0.0,False
+base,Base month,port PO1,port,2.0,True
+base,Base month,port PO2,port,0.0,False
+base,Base month,demand fines,demand,12.5143,True
+base,Base month,demand pellet feed,demand,0.0,False
+base,Base month,blend fines,blend,8.1714,True
+base,Base month,blend pellet feed,blend,8.1714,True
+rain_q1,Q1 rain,mine M1,mine,66.2,True
+rain_q1,Q1 rain,mine M2,mine,51.2,True
+rain_q1,Q1 rain,mine M3,mine,29.2,True
+rain_q1,Q1 rain,plant P1,plant,0.0,True
+rain_q1,Q1 rain,plant P2,plant,0.0,False
+rain_q1,Q1 rain,rail,rail,0.0,False
+rain_q1,Q1 rain,port PO1,port,2.0,True
+rain_q1,Q1 rain,port PO2,port,0.0,False
+rain_q1,Q1 rain,demand fines,demand,0.0,False
+rain_q1,Q1 rain,demand pellet feed,demand,0.0,False
+rain_q1,Q1 rain,blend fines,blend,4.0,True
+rain_q1,Q1 rain,blend pellet feed,blend,4.0,True
+rail_outage,"Rail outage, 10 days",mine M1,mine,3.0,True
+rail_outage,"Rail outage, 10 days",mine M2,mine,0.0,False
+rail_outage,"Rail outage, 10 days",mine M3,mine,0.0,False
+rail_outage,"Rail outage, 10 days",plant P1,plant,0.0,True
+rail_outage,"Rail outage, 10 days",plant P2,plant,0.0,False
+rail_outage,"Rail outage, 10 days",rail,rail,47.2,True
+rail_outage,"Rail outage, 10 days",port PO1,port,2.0,True
+rail_outage,"Rail outage, 10 days",port PO2,port,0.0,False
+rail_outage,"Rail outage, 10 days",demand fines,demand,0.0,False
+rail_outage,"Rail outage, 10 days",demand pellet feed,demand,12.0,True
+rail_outage,"Rail outage, 10 days",blend fines,blend,0.0,True
+rail_outage,"Rail outage, 10 days",blend pellet feed,blend,0.0,True
+price_drop,"Price drop, 20%",mine M1,mine,47.24,True
+price_drop,"Price drop, 20%",mine M2,mine,28.4,True
+price_drop,"Price drop, 20%",mine M3,mine,0.0,False
+price_drop,"Price drop, 20%",plant P1,plant,0.0,True
+price_drop,"Price drop, 20%",plant P2,plant,0.0,False
+price_drop,"Price drop, 20%",rail,rail,0.0,False
+price_drop,"Price drop, 20%",port PO1,port,2.0,True
+price_drop,"Price drop, 20%",port PO2,port,0.0,False
+price_drop,"Price drop, 20%",demand fines,demand,3.84,True
+price_drop,"Price drop, 20%",demand pellet feed,demand,0.0,False
+price_drop,"Price drop, 20%",blend fines,blend,5.28,True
+price_drop,"Price drop, 20%",blend pellet feed,blend,5.28,True
+port_expansion,Port PO1 +30 Mt/year,mine M1,mine,70.3714,True
+port_expansion,Port PO1 +30 Mt/year,mine M2,mine,42.8571,True
+port_expansion,Port PO1 +30 Mt/year,mine M3,mine,0.0,False
+port_expansion,Port PO1 +30 Mt/year,plant P1,plant,0.0,True
+port_expansion,Port PO1 +30 Mt/year,plant P2,plant,0.0,False
+port_expansion,Port PO1 +30 Mt/year,rail,rail,0.0,False
+port_expansion,Port PO1 +30 Mt/year,port PO1,port,2.0,True
+port_expansion,Port PO1 +30 Mt/year,port PO2,port,0.0,False
+port_expansion,Port PO1 +30 Mt/year,demand fines,demand,12.5143,True
+port_expansion,Port PO1 +30 Mt/year,demand pellet feed,demand,0.0,False
+port_expansion,Port PO1 +30 Mt/year,blend fines,blend,8.1714,True
+port_expansion,Port PO1 +30 Mt/year,blend pellet feed,blend,8.1714,True
+ets_q1_2027,"ETS forecast, 1Q27",mine M1,mine,66.2,True
+ets_q1_2027,"ETS forecast, 1Q27",mine M2,mine,51.2,True
+ets_q1_2027,"ETS forecast, 1Q27",mine M3,mine,29.2,True
+ets_q1_2027,"ETS forecast, 1Q27",plant P1,plant,0.0,True
+ets_q1_2027,"ETS forecast, 1Q27",plant P2,plant,0.0,False
+ets_q1_2027,"ETS forecast, 1Q27",rail,rail,0.0,False
+ets_q1_2027,"ETS forecast, 1Q27",port PO1,port,2.0,True
+ets_q1_2027,"ETS forecast, 1Q27",port PO2,port,0.0,False
+ets_q1_2027,"ETS forecast, 1Q27",demand fines,demand,0.0,False
+ets_q1_2027,"ETS forecast, 1Q27",demand pellet feed,demand,0.0,False
+ets_q1_2027,"ETS forecast, 1Q27",blend fines,blend,4.0,True
+ets_q1_2027,"ETS forecast, 1Q27",blend pellet feed,blend,4.0,True
+fleet_pm,Preventive fleet policy,mine M1,mine,70.3714,True
+fleet_pm,Preventive fleet policy,mine M2,mine,42.8571,True
+fleet_pm,Preventive fleet policy,mine M3,mine,0.0,False
+fleet_pm,Preventive fleet policy,plant P1,plant,0.0,True
+fleet_pm,Preventive fleet policy,plant P2,plant,0.0,False
+fleet_pm,Preventive fleet policy,rail,rail,0.0,False
+fleet_pm,Preventive fleet policy,port PO1,port,2.0,True
+fleet_pm,Preventive fleet policy,port PO2,port,0.0,False
+fleet_pm,Preventive fleet policy,demand fines,demand,12.5143,True
+fleet_pm,Preventive fleet policy,demand pellet feed,demand,0.0,False
+fleet_pm,Preventive fleet policy,blend fines,blend,8.1714,True
+fleet_pm,Preventive fleet policy,blend pellet feed,blend,8.1714,True

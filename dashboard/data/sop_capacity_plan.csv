@@ -1,0 +1,71 @@
+key,scenario,group,node,capacity_mt_month,plan_mt_month,utilization_pct,shadow_usd_t
+base,Base month,Mine,M1,10.8333,10.8333,100.0,70.3714
+base,Base month,Mine,M2,10.0,10.0,100.0,42.8571
+base,Base month,Mine,M3,8.3333,7.619,91.4286,0.0
+base,Base month,Plant,P1,15.8333,15.8333,100.0,0.0
+base,Base month,Plant,P2,14.1667,12.619,89.0756,0.0
+base,Base month,Railway,Railway,28.75,28.4524,98.9648,0.0
+base,Base month,Port,PO1,15.0,15.0,100.0,2.0
+base,Base month,Port,PO2,14.1667,13.4524,94.958,0.0
+base,Base month,Demand,Fines,20.8333,20.8333,100.0,12.5143
+base,Base month,Demand,Pellet feed,8.3333,7.619,91.4286,0.0
+rain_q1,Q1 rain,Mine,M1,9.0458,9.0458,100.0,66.2
+rain_q1,Q1 rain,Mine,M2,8.35,8.35,100.0,51.2
+rain_q1,Q1 rain,Mine,M3,6.9583,6.9583,100.0,29.2
+rain_q1,Q1 rain,Plant,P1,15.8333,15.8333,100.0,0.0
+rain_q1,Q1 rain,Plant,P2,14.1667,8.5208,60.1471,0.0
+rain_q1,Q1 rain,Railway,Railway,28.75,24.3542,84.7101,0.0
+rain_q1,Q1 rain,Port,PO1,15.0,15.0,100.0,2.0
+rain_q1,Q1 rain,Port,PO2,14.1667,9.3542,66.0294,0.0
+rain_q1,Q1 rain,Demand,Fines,20.8333,18.7875,90.18,0.0
+rain_q1,Q1 rain,Demand,Pellet feed,8.3333,5.5667,66.8,0.0
+rail_outage,"Rail outage, 10 days",Mine,M1,10.8333,10.8333,100.0,3.0
+rail_outage,"Rail outage, 10 days",Mine,M2,10.0,8.3333,83.3333,0.0
+rail_outage,"Rail outage, 10 days",Mine,M3,8.3333,0.0,0.0,0.0
+rail_outage,"Rail outage, 10 days",Plant,P1,15.8333,15.8333,100.0,0.0
+rail_outage,"Rail outage, 10 days",Plant,P2,14.1667,3.3333,23.5294,0.0
+rail_outage,"Rail outage, 10 days",Railway,Railway,19.1667,19.1667,100.0,47.2
+rail_outage,"Rail outage, 10 days",Port,PO1,15.0,15.0,100.0,2.0
+rail_outage,"Rail outage, 10 days",Port,PO2,14.1667,4.1667,29.4118,0.0
+rail_outage,"Rail outage, 10 days",Demand,Fines,20.8333,10.8333,52.0,0.0
+rail_outage,"Rail outage, 10 days",Demand,Pellet feed,8.3333,8.3333,100.0,12.0
+price_drop,"Price drop, 20%",Mine,M1,10.8333,10.8333,100.0,47.24
+price_drop,"Price drop, 20%",Mine,M2,10.0,10.0,100.0,28.4
+price_drop,"Price drop, 20%",Mine,M3,8.3333,7.619,91.4286,0.0
+price_drop,"Price drop, 20%",Plant,P1,15.8333,15.8333,100.0,0.0
+price_drop,"Price drop, 20%",Plant,P2,14.1667,12.619,89.0756,0.0
+price_drop,"Price drop, 20%",Railway,Railway,28.75,28.4524,98.9648,0.0
+price_drop,"Price drop, 20%",Port,PO1,15.0,15.0,100.0,2.0
+price_drop,"Price drop, 20%",Port,PO2,14.1667,13.4524,94.958,0.0
+price_drop,"Price drop, 20%",Demand,Fines,20.8333,20.8333,100.0,3.84
+price_drop,"Price drop, 20%",Demand,Pellet feed,8.3333,7.619,91.4286,0.0
+port_expansion,Port PO1 +30 Mt/year,Mine,M1,10.8333,10.8333,100.0,70.3714
+port_expansion,Port PO1 +30 Mt/year,Mine,M2,10.0,10.0,100.0,42.8571
+port_expansion,Port PO1 +30 Mt/year,Mine,M3,8.3333,7.619,91.4286,0.0
+port_expansion,Port PO1 +30 Mt/year,Plant,P1,15.8333,15.8333,100.0,0.0
+port_expansion,Port PO1 +30 Mt/year,Plant,P2,14.1667,12.619,89.0756,0.0
+port_expansion,Port PO1 +30 Mt/year,Railway,Railway,28.75,28.4524,98.9648,0.0
+port_expansion,Port PO1 +30 Mt/year,Port,PO1,17.5,17.5,100.0,2.0
+port_expansion,Port PO1 +30 Mt/year,Port,PO2,14.1667,10.9524,77.3109,0.0
+port_expansion,Port PO1 +30 Mt/year,Demand,Fines,20.8333,20.8333,100.0,12.5143
+port_expansion,Port PO1 +30 Mt/year,Demand,Pellet feed,8.3333,7.619,91.4286,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Mine,M1,8.8443,8.8443,100.0,66.2
+ets_q1_2027,"ETS forecast, 1Q27",Mine,M2,8.164,8.164,100.0,51.2
+ets_q1_2027,"ETS forecast, 1Q27",Mine,M3,6.8033,6.8033,100.0,29.2
+ets_q1_2027,"ETS forecast, 1Q27",Plant,P1,15.8333,15.8333,100.0,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Plant,P2,14.1667,7.9783,56.3176,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Railway,Railway,28.75,23.8117,82.8232,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Port,PO1,15.0,15.0,100.0,2.0
+ets_q1_2027,"ETS forecast, 1Q27",Port,PO2,14.1667,8.8117,62.2,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Demand,Fines,20.8333,18.369,88.1712,0.0
+ets_q1_2027,"ETS forecast, 1Q27",Demand,Pellet feed,8.3333,5.4427,65.312,0.0
+fleet_pm,Preventive fleet policy,Mine,M1,10.8811,10.8811,100.0,70.3714
+fleet_pm,Preventive fleet policy,Mine,M2,10.044,10.044,100.0,42.8571
+fleet_pm,Preventive fleet policy,Mine,M3,8.37,7.6133,90.9587,0.0
+fleet_pm,Preventive fleet policy,Plant,P1,15.8333,15.8333,100.0,0.0
+fleet_pm,Preventive fleet policy,Plant,P2,14.1667,12.705,89.6827,0.0
+fleet_pm,Preventive fleet policy,Railway,Railway,28.75,28.5384,99.2639,0.0
+fleet_pm,Preventive fleet policy,Port,PO1,15.0,15.0,100.0,2.0
+fleet_pm,Preventive fleet policy,Port,PO2,14.1667,13.5384,95.565,0.0
+fleet_pm,Preventive fleet policy,Demand,Fines,20.8333,20.8333,100.0,12.5143
+fleet_pm,Preventive fleet policy,Demand,Pellet feed,8.3333,7.705,92.4605,0.0

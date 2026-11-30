@@ -57,15 +57,22 @@ def _run(net, a, a_ref) -> dict:
     }
 
 
-def fleet_lp_summary() -> dict:
+def pm_availability() -> tuple[float, float]:
+    """(availability under the preventive policy, today's availability)."""
     rel = json.loads(RELIABILITY_JSON.read_text())
     age = json.loads(AGE_JSON.read_text())
     costs = yaml.safe_load(COSTS_YAML.read_text())
-    net = load_network()
-    a_ref = rel["availability"]
     a_pm = availability_with_pm(
         rel["beta"], rel["eta_h"], age["interval_h"], rel["mttr_h"], costs["pm_duration_h"]
     )
+    return a_pm, rel["availability"]
+
+
+def fleet_lp_summary() -> dict:
+    age = json.loads(AGE_JSON.read_text())
+    costs = yaml.safe_load(COSTS_YAML.read_text())
+    net = load_network()
+    a_pm, a_ref = pm_availability()
     current = _run(net, a_ref, a_ref)
     one_more = _run(net, a_ref + 0.01, a_ref)
     pm = _run(net, a_pm, a_ref) | {
