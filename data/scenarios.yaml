@@ -1,0 +1,28 @@
+# Scenarios for one modelled month, each a change to the base network (data/network.yaml).
+# Definitions approved before modelling; see README (Scenarios).
+
+base:
+  label: Base month
+  description: Average month, network as in data/network.yaml.
+
+rain_q1:
+  label: Q1 rain
+  description: First-quarter month; every mine runs at the Q1 seasonal factor.
+  season: q1_seasonal_factor   # 0.835, from data/vale_quarterly.csv via calibration
+
+rail_outage:
+  label: Rail outage, 10 days
+  description: The railway is down 10 of 30 days in the month; no inventory to catch up.
+  rail_days_lost: 10
+  days_in_month: 30
+
+price_drop:
+  label: Price drop, 20%
+  description: CFR China price falls 20%; ocean freight and pellet feed premium unchanged.
+  cfr_change: -0.20
+
+port_expansion:
+  label: Port PO1 +30 Mt/year
+  description: Port PO1 capacity rises from 180 to 210 Mt per year.
+  port: PO1
+  add_mt_per_year: 30
