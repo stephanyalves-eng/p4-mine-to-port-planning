@@ -1,0 +1,10 @@
+{
+  "n_trucks": 40,
+  "beta": 1.8,
+  "eta_h": 250.0,
+  "window_h": 4000.0,
+  "suspension_mean_h": 2000.0,
+  "mttr_mean_h": 24.0,
+  "mttr_cv": 0.5,
+  "seed": 7
+}
