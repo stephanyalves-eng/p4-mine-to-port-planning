@@ -1,0 +1,6 @@
+# Illustrative maintenance costs for the age-replacement policy (issue #10), US$ per event.
+# Only the ratio corrective / preventive moves the optimal interval.
+
+preventive_cost: 6000    # planned component replacement at a scheduled stop
+corrective_cost: 30000   # in-service failure: repair, secondary damage, towing, lost haulage
+sensitivity_ratios: [2, 3, 5, 8, 10]   # corrective / preventive
