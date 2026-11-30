@@ -223,3 +223,6 @@ __marimo__/
 # raw data stays local
 data/raw/*
 !data/raw/.gitkeep
+
+# Office lock files
+~$*
