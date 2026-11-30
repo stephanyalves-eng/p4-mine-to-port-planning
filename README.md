@@ -42,7 +42,112 @@ Prices come from the World Bank Pink Sheet: iron ore 62% Fe CFR China averaged U
 
 ## Method
 
+### Model formulation
+
+A linear program that plans an average month. Every flow is in Mt per month; annual capacities from `data/network.yaml` are divided by 12.
+
+**Sets**
+
+| Symbol | Meaning | Members |
+|---|---|---|
+| $M$ | Mines | M1, M2, M3 |
+| $P$ | Plants | P1, P2 |
+| $O$ | Ports | PO1, PO2 |
+| $K$ | Products | fines, pellet feed |
+| $A \subseteq M \times P$ | Mine-to-plant links (`feeds_from`) | (M1,P1), (M2,P1), (M2,P2), (M3,P2) |
+
+**Parameters**
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $Q_m$ | Capacity of mine $m$ | Mt/month |
+| $g_m$ | Fe grade of mine $m$ | % |
+| $c_m$ | Mining cost of mine $m$ | US$/t |
+| $Q_p$ | Capacity of plant $p$ | Mt/month |
+| $c_p$ | Processing cost of plant $p$ | US$/t |
+| $Q_R$ | Railway capacity | Mt/month |
+| $f_o$ | Rail freight to port $o$ | US$/t |
+| $Q_o$ | Capacity of port $o$ | Mt/month |
+| $c_o$ | Port handling cost at port $o$ | US$/t |
+| $G_k$ | Minimum Fe grade of product $k$ | % |
+| $D_k$ | Maximum demand for product $k$ | Mt/month |
+| $v_k$ | FOB price of product $k$ | US$/t |
+| $s$ | Seasonal factor on mine capacity (1 in a normal month, 0.835 in a Q1 rain month) | – |
+| $a_m$ | Truck fleet availability factor on mine $m$ (1 until issue #11) | – |
+
+**Decision variables**
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $x_{m,p,k} \ge 0$ | Ore sent from mine $m$ to plant $p$ to make product $k$, for $(m,p) \in A$ | Mt/month |
+| $y_{p,o,k} \ge 0$ | Product $k$ railed from plant $p$ to port $o$ | Mt/month |
+
+**Objective**
+
+Maximize the monthly margin: FOB revenue minus rail freight and port handling on every tonne shipped, minus mining and processing cost on every tonne mined. With flows in Mt and prices in US$/t, the margin is in US$ million per month.
+
+$$
+\max \; Z = \sum_{p \in P} \sum_{o \in O} \sum_{k \in K} \left( v_k - f_o - c_o \right) y_{p,o,k} \; - \sum_{(m,p) \in A} \sum_{k \in K} \left( c_m + c_p \right) x_{m,p,k}
+$$
+
+**Constraints**
+
+1. Mine capacity, reduced by the season and by fleet availability:
+
+$$
+\sum_{p:(m,p) \in A} \sum_{k \in K} x_{m,p,k} \le s \, a_m \, Q_m \qquad \forall m \in M
+$$
+
+2. Plant capacity:
+
+$$
+\sum_{m:(m,p) \in A} \sum_{k \in K} x_{m,p,k} \le Q_p \qquad \forall p \in P
+$$
+
+3. Flow balance at each plant, for each product (no mass loss, no stock):
+
+$$
+\sum_{m:(m,p) \in A} x_{m,p,k} = \sum_{o \in O} y_{p,o,k} \qquad \forall p \in P, \; k \in K
+$$
+
+4. Railway capacity, shared by both plants, ports and products:
+
+$$
+\sum_{p \in P} \sum_{o \in O} \sum_{k \in K} y_{p,o,k} \le Q_R
+$$
+
+5. Port capacity:
+
+$$
+\sum_{p \in P} \sum_{k \in K} y_{p,o,k} \le Q_o \qquad \forall o \in O
+$$
+
+6. Demand limit per product:
+
+$$
+\sum_{p \in P} \sum_{o \in O} y_{p,o,k} \le D_k \qquad \forall k \in K
+$$
+
+7. Fe blend per product. The blend grade $\sum g_m x_{m,p,k} / \sum x_{m,p,k} \ge G_k$ is a ratio; multiplying both sides by the tonnage (non-negative) gives a linear constraint:
+
+$$
+\sum_{(m,p) \in A} \left( g_m - G_k \right) x_{m,p,k} \ge 0 \qquad \forall k \in K
+$$
+
+8. Non-negativity:
+
+$$
+x_{m,p,k} \ge 0 \quad \forall (m,p) \in A, \; k \in K \qquad y_{p,o,k} \ge 0 \quad \forall p \in P, \; o \in O, \; k \in K
+$$
+
+**Reading the shadow prices.** The dual value of each capacity constraint (1, 2, 4, 5) is the margin gained per extra tonne of that capacity in a month, in US$/t; a constraint with slack has a dual value of zero. The dual of the demand limit (6) is the value of selling one more tonne of that product, and the dual of the blend (7) is the margin gained if one tonne of that product could sit one percentage point of Fe below its minimum.
+
+**Model assumptions.** The blend applies to each product's total shipment, as if the ports blend the stockpiles from both plants; a plant does not have to meet the grade alone. Plants have no mass loss and there is no inventory between months. Grades are mass-weighted averages, which is linear in tonnes.
+
 ## Limitations
+
+- The blend is enforced on each product's total, not per plant or per port (see the model assumptions in Method).
+- One average month, no inventory and no multi-period dynamics.
 
 ## How to run
 
