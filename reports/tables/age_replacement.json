@@ -1,0 +1,38 @@
+{
+  "beta": 1.8181,
+  "eta_h": 249.974,
+  "preventive_cost": 6000,
+  "corrective_cost": 30000,
+  "interval_h": 134.247,
+  "cost_per_hour": 104.9676,
+  "run_to_failure_cost_per_hour": 135.0169,
+  "saving_pct": 22.256,
+  "p_fail_before_pm": 0.276,
+  "sensitivity": [
+    {
+      "ratio": 2,
+      "interval_h": 317.153,
+      "saving_pct": 1.826
+    },
+    {
+      "ratio": 3,
+      "interval_h": 202.839,
+      "saving_pct": 9.191
+    },
+    {
+      "ratio": 5,
+      "interval_h": 134.247,
+      "saving_pct": 22.256
+    },
+    {
+      "ratio": 8,
+      "interval_h": 97.389,
+      "saving_pct": 34.605
+    },
+    {
+      "ratio": 10,
+      "interval_h": 84.489,
+      "saving_pct": 40.118
+    }
+  ]
+}
