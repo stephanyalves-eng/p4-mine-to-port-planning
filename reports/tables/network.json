@@ -1,0 +1,15 @@
+{
+  "mine_capacity_mt_per_year": 350,
+  "plant_capacity_mt_per_year": 360,
+  "rail_capacity_mt_per_year": 345,
+  "port_capacity_mt_per_year": 350,
+  "demand_max_mt_per_year": 350,
+  "target_mt_per_year": 340,
+  "mine_capacity_mt_per_month": 29.167,
+  "mine_capacity_q1_month": 24.354,
+  "price_cfr_average": 101.2,
+  "price_fob": {
+    "fines": 81.2,
+    "pellet_feed": 93.2
+  }
+}
