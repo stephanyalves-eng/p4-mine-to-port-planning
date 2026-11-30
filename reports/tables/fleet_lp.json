@@ -1,0 +1,85 @@
+{
+  "current": {
+    "availability": 0.90237,
+    "factor": 1.0,
+    "shipped_mt_month": 28.4524,
+    "margin_usd_m_month": 1481.6429
+  },
+  "pm_policy": {
+    "availability": 0.90634,
+    "factor": 1.0044,
+    "shipped_mt_month": 28.5384,
+    "margin_usd_m_month": 1486.8886,
+    "interval_h": 134.247,
+    "pm_duration_h": 8
+  },
+  "value_per_point_usd_m_month": 13.1977,
+  "curve": [
+    {
+      "availability": 0.85,
+      "factor": 0.94196,
+      "shipped_mt_month": 27.3193,
+      "margin_usd_m_month": 1412.5261
+    },
+    {
+      "availability": 0.86,
+      "factor": 0.95305,
+      "shipped_mt_month": 27.5357,
+      "margin_usd_m_month": 1425.7238
+    },
+    {
+      "availability": 0.87,
+      "factor": 0.96413,
+      "shipped_mt_month": 27.752,
+      "margin_usd_m_month": 1438.9216
+    },
+    {
+      "availability": 0.88,
+      "factor": 0.97521,
+      "shipped_mt_month": 27.9684,
+      "margin_usd_m_month": 1452.1194
+    },
+    {
+      "availability": 0.89,
+      "factor": 0.98629,
+      "shipped_mt_month": 28.1847,
+      "margin_usd_m_month": 1465.3172
+    },
+    {
+      "availability": 0.9,
+      "factor": 0.99737,
+      "shipped_mt_month": 28.4011,
+      "margin_usd_m_month": 1478.515
+    },
+    {
+      "availability": 0.91,
+      "factor": 1.00846,
+      "shipped_mt_month": 28.6175,
+      "margin_usd_m_month": 1491.7128
+    },
+    {
+      "availability": 0.92,
+      "factor": 1.01954,
+      "shipped_mt_month": 28.75,
+      "margin_usd_m_month": 1502.4628
+    },
+    {
+      "availability": 0.93,
+      "factor": 1.03062,
+      "shipped_mt_month": 28.75,
+      "margin_usd_m_month": 1505.9376
+    },
+    {
+      "availability": 0.94,
+      "factor": 1.0417,
+      "shipped_mt_month": 28.75,
+      "margin_usd_m_month": 1506.7595
+    },
+    {
+      "availability": 0.95,
+      "factor": 1.05278,
+      "shipped_mt_month": 28.75,
+      "margin_usd_m_month": 1507.5814
+    }
+  ]
+}
