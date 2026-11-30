@@ -1,0 +1,43 @@
+# Fictional mine-to-port network, scaled to Vale's public production level.
+# Capacities are in Mt per year; the LP plans an average month (annual / 12).
+# Grades, costs, freight and premium are illustrative assumptions, not Vale data.
+
+units:
+  capacity: Mt/year
+  cost: US$/t
+  grade: "% Fe"
+
+calibration:
+  target_mt_per_year: 340   # midpoint of Vale's 2026 guidance (data/vale_guidance.csv)
+  q1_seasonal_factor: 0.835 # mean Q1 / average quarter, 2024-2025 (reports/tables/calibration.json)
+  months_per_year: 12
+
+mines:
+  M1: {capacity: 130, fe: 66.0, cost: 14}   # high grade
+  M2: {capacity: 120, fe: 63.0, cost: 17}
+  M3: {capacity: 100, fe: 58.0, cost: 19}   # low grade
+
+plants:
+  P1: {capacity: 190, cost: 4, feeds_from: [M1, M2]}
+  P2: {capacity: 170, cost: 4, feeds_from: [M2, M3]}
+# Plants have no mass loss: tonnes in = tonnes out.
+
+railway:
+  capacity: 345
+  freight_to_port: {PO1: 8, PO2: 10}
+
+ports:
+  PO1: {capacity: 180, cost: 3}
+  PO2: {capacity: 170, cost: 3}
+
+products:
+  fines: {fe_min: 62.0, demand_max: 250}
+  pellet_feed: {fe_min: 65.0, demand_max: 100}
+
+price:
+  reference: World Bank Pink Sheet, Iron ore, cfr spot (62% Fe, China), US$/dmt
+  window: [2025-11, 2026-10]       # last 12 months in data/processed/iron_ore_price.csv
+  cfr_average: 101.2               # mean of the window, rounded to 0.1
+  ocean_freight: 20                # Brazil to China, assumption
+  pellet_feed_premium: 12          # over fines, assumption
+  fob: {fines: 81.2, pellet_feed: 93.2}
