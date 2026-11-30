@@ -87,7 +87,7 @@ A linear program that plans an average month. Every flow is in Mt per month; ann
 Maximize the monthly margin: FOB revenue minus rail freight and port handling on every tonne shipped, minus mining and processing cost on every tonne mined. With flows in Mt and prices in US$/t, the margin is in US$ million per month.
 
 $$
-\max \; Z = \sum_{p \in P} \sum_{o \in O} \sum_{k \in K} \left( v_k - f_o - c_o \right) y_{p,o,k} \; - \sum_{(m,p) \in A} \sum_{k \in K} \left( c_m + c_p \right) x_{m,p,k}
+\max \quad Z = \sum_{p \in P} \sum_{o \in O} \sum_{k \in K} \left( v_k - f_o - c_o \right) y_{p,o,k} - \sum_{(m,p) \in A} \sum_{k \in K} \left( c_m + c_p \right) x_{m,p,k}
 $$
 
 **Constraints**
@@ -95,7 +95,7 @@ $$
 1. Mine capacity, reduced by the season and by fleet availability:
 
 $$
-\sum_{p:(m,p) \in A} \sum_{k \in K} x_{m,p,k} \le s \, a_m \, Q_m \qquad \forall m \in M
+\sum_{p:(m,p) \in A} \sum_{k \in K} x_{m,p,k} \le s \cdot a_m \cdot Q_m \qquad \forall m \in M
 $$
 
 2. Plant capacity:
@@ -107,7 +107,7 @@ $$
 3. Flow balance at each plant, for each product (no mass loss, no stock):
 
 $$
-\sum_{m:(m,p) \in A} x_{m,p,k} = \sum_{o \in O} y_{p,o,k} \qquad \forall p \in P, \; k \in K
+\sum_{m:(m,p) \in A} x_{m,p,k} = \sum_{o \in O} y_{p,o,k} \qquad \forall p \in P, \quad k \in K
 $$
 
 4. Railway capacity, shared by both plants, ports and products:
@@ -137,7 +137,7 @@ $$
 8. Non-negativity:
 
 $$
-x_{m,p,k} \ge 0 \quad \forall (m,p) \in A, \; k \in K \qquad y_{p,o,k} \ge 0 \quad \forall p \in P, \; o \in O, \; k \in K
+x_{m,p,k} \ge 0 \quad \forall (m,p) \in A, \quad k \in K \qquad y_{p,o,k} \ge 0 \quad \forall p \in P, \quad o \in O, \quad k \in K
 $$
 
 **Reading the shadow prices.** The dual value of each capacity constraint (1, 2, 4, 5) is the margin gained per extra tonne of that capacity in a month, in US$/t; a constraint with slack has a dual value of zero. The dual of the demand limit (6) is the value of selling one more tonne of that product, and the dual of the blend (7) is the margin gained if one tonne of that product could sit one percentage point of Fe below its minimum.
