@@ -1,0 +1,20 @@
+{
+  "records": 805,
+  "failures": 680,
+  "censored": 125,
+  "beta": 1.8181,
+  "beta_ci95": [
+    1.7166,
+    1.9256
+  ],
+  "eta_h": 249.974,
+  "eta_ci95_h": [
+    239.57,
+    260.829
+  ],
+  "mtbf_h": 222.194,
+  "mttr_h": 24.041,
+  "availability": 0.90237,
+  "true_beta": 1.8,
+  "true_eta_h": 250.0
+}
