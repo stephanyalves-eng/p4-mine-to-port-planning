@@ -6,3 +6,4 @@ nbstripout
 pytest
 pyyaml
 openpyxl
+pulp>=3,<4

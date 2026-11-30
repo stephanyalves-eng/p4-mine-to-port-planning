@@ -1,0 +1,70 @@
+{
+  "status": "Optimal",
+  "objective": 1481.64286236,
+  "x": {
+    "M1 P1 fines": 4.1666667,
+    "M1 P1 pellet_feed": 6.6666667,
+    "M2 P1 fines": 5.0,
+    "M2 P1 pellet_feed": 0.0,
+    "M2 P2 fines": 5.0,
+    "M2 P2 pellet_feed": 0.0,
+    "M3 P2 fines": 6.6666667,
+    "M3 P2 pellet_feed": 0.95238095
+  },
+  "y": {
+    "P1 PO1 fines": 0.0,
+    "P1 PO1 pellet_feed": 6.6666667,
+    "P1 PO2 fines": 9.1666667,
+    "P1 PO2 pellet_feed": 0.0,
+    "P2 PO1 fines": 7.3809524,
+    "P2 PO1 pellet_feed": 0.95238095,
+    "P2 PO2 fines": 4.2857143,
+    "P2 PO2 pellet_feed": 0.0
+  },
+  "mined": {
+    "M1": 10.8333334,
+    "M2": 10.0,
+    "M3": 7.619047650000001
+  },
+  "port_throughput": {
+    "PO1": 15.00000005,
+    "PO2": 13.452381
+  },
+  "sold": {
+    "fines": 20.8333334,
+    "pellet_feed": 7.619047650000001
+  },
+  "blend_fe": {
+    "fines": 62.0,
+    "pellet_feed": 65.0000000065625
+  },
+  "shipped": 28.45238105,
+  "shadow_prices": {
+    "mine M1": 70.371429,
+    "mine M2": 42.857143,
+    "mine M3": 0.0,
+    "plant P1": 4.9690311e-15,
+    "plant P2": 0.0,
+    "rail": 0.0,
+    "port PO1": 2.0,
+    "port PO2": 0.0,
+    "demand fines": 12.514286,
+    "demand pellet_feed": 0.0,
+    "blend fines": -8.1714286,
+    "blend pellet_feed": -8.1714286
+  },
+  "slacks": {
+    "mine M1": 3.333333342681044e-07,
+    "mine M2": 0.0,
+    "mine M3": 0.7142857333333339,
+    "plant P1": 3.333333342681044e-07,
+    "plant P2": 1.5476186666666667,
+    "rail": 0.29761900000000097,
+    "port PO1": 0.0,
+    "port PO2": 0.7142856666666653,
+    "demand fines": 3.3333333249174757e-07,
+    "demand pellet_feed": 0.7142857333333339,
+    "blend fines": 0.0,
+    "blend pellet_feed": 0.0
+  }
+}

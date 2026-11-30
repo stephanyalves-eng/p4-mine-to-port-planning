@@ -15,3 +15,5 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# PuLP 3.x warns about its upcoming 4.0 API; the project pins pulp<4 (bundled CBC).
+filterwarnings = ["ignore::DeprecationWarning:pulp.*"]
