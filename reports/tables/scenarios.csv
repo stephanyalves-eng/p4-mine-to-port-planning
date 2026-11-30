@@ -1,0 +1,6 @@
+key,scenario,shipped_mt_month,margin_usd_m_month,margin_change_pct,bottleneck,bottleneck_shadow,sp_mine_M1,sp_mine_M2,sp_mine_M3,sp_plant_P1,sp_plant_P2,sp_rail,sp_port_PO1,sp_port_PO2
+base,Base month,28.4524,1481.6429,0.0,mine M1,70.3714,70.3714,42.8571,0.0,0.0,0.0,0.0,2.0,0.0
+rain_q1,Q1 rain,24.3542,1259.5375,-14.9905,mine M1,66.2,66.2,51.2,29.2,0.0,0.0,0.0,2.0,0.0
+rail_outage,"Rail outage, 10 days",19.1667,1067.1667,-27.9741,rail,47.2,3.0,0.0,0.0,0.0,0.0,47.2,2.0,0.0
+price_drop,"Price drop, 20%",28.4524,905.7667,-38.8674,mine M1,47.24,47.24,28.4,0.0,0.0,0.0,0.0,2.0,0.0
+port_expansion,Port PO1 +30 Mt/year,28.4524,1486.6429,0.3375,mine M1,70.3714,70.3714,42.8571,0.0,0.0,0.0,0.0,2.0,0.0
