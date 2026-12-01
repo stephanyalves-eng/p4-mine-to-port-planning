@@ -1,0 +1,6 @@
+ratio,ratio_label,interval_h,saving_pct,pm_cost_per_h,rtf_cost_per_h,pm_availability,chosen
+2,Cf/Cp = 2,317.153,1.826,53.0206,54.0068,0.90747,False
+3,Cf/Cp = 3,202.839,9.191,73.5642,81.0101,0.91057,False
+5,Cf/Cp = 5,134.247,22.256,104.9676,135.0169,0.90634,True
+8,Cf/Cp = 8,97.389,34.605,141.2717,216.027,0.89578,False
+10,Cf/Cp = 10,84.489,40.118,161.7021,270.0338,0.88866,False

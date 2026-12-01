@@ -1,0 +1,304 @@
+// P4 Mine-to-port: DAX measures.
+//
+// Every figure is read from the CSVs written by `python -m src.dashboard_extract`, which come from
+// the model outputs in reports/tables; the parity check is in validation/VALIDATION_LOG.md.
+//
+// Conventions
+//   * Tonnes are Mt per month (the LP plans an average month); money is US$ million per month;
+//     shadow prices are US$ per tonne. Percentages are stored as percent numbers (12.5 = 12.5%).
+//   * Scenario measures show the scenario picked in the slicer. With none or several picked they
+//     fall back to the base month, so a total over scenarios is never shown.
+//
+// Header format: "// MEASURE | name: ... | folder: ... | format: ... | hidden: true"
+
+// MEASURE | name: Scenario Key Selected | folder: Helpers | format: @ | hidden: true
+Scenario Key Selected =
+SELECTEDVALUE ( Scenario[Scenario Key], "base" )
+
+// MEASURE | name: Selected Scenario | folder: Helpers | format: @
+Selected Scenario =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( MAX ( Scenario[Scenario] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Data Status | folder: Helpers | format: @
+Data Status =
+"Vale 4Q23-3Q26  |  Pink Sheet  |  Fictional fleet"
+
+// MEASURE | name: Margin | folder: Scenario | format: #,0.0
+Margin =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Scenario[Margin USD M] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Shipped | folder: Scenario | format: #,0.00
+Shipped =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Scenario[Shipped Mt] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Margin Change | folder: Scenario | format: +0.0;-0.0;0.0
+Margin Change =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Scenario[Margin Change Pct] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Bottleneck | folder: Scenario | format: @
+Bottleneck =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( MAX ( Scenario[Bottleneck] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Bottleneck Shadow | folder: Scenario | format: #,0.0
+Bottleneck Shadow =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Scenario[Bottleneck Shadow] ), Scenario[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Capacity | folder: Plan | format: #,0.00
+Capacity =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Plan[Capacity Mt] ), Plan[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Planned | folder: Plan | format: #,0.00
+Planned =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE ( SUM ( Plan[Plan Mt] ), Plan[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Utilization | folder: Plan | format: 0.0%
+Utilization =
+DIVIDE ( [Planned], [Capacity] )
+
+// MEASURE | name: Headroom | folder: Plan | format: #,0.00
+Headroom =
+[Capacity] - [Planned]
+
+// MEASURE | name: Shadow Price | folder: Plan | format: #,0.0
+Shadow Price =
+VAR k = [Scenario Key Selected]
+VAR v =
+    CALCULATE ( SUM ( Shadow[Shadow USD t] ), Shadow[Scenario Key] = k, REMOVEFILTERS ( Scenario ) )
+RETURN
+    IF ( v > 0.0001, v )
+
+// MEASURE | name: Binding Constraints | folder: Plan | format: #,0
+Binding Constraints =
+VAR k = [Scenario Key Selected]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Shadow ),
+        Shadow[Scenario Key] = k,
+        Shadow[Binding] = TRUE (),
+        REMOVEFILTERS ( Scenario )
+    )
+
+// MEASURE | name: Margin US$ M | folder: Scenarios | format: #,0.0
+Margin US$ M =
+SUM ( Scenario[Margin USD M] )
+
+// MEASURE | name: Shipped Mt | folder: Scenarios | format: #,0.00
+Shipped Mt =
+SUM ( Scenario[Shipped Mt] )
+
+// MEASURE | name: Change % | folder: Scenarios | format: +0.0;-0.0;0.0
+Change % =
+SUM ( Scenario[Margin Change Pct] )
+
+// MEASURE | name: Main Bottleneck | folder: Scenarios | format: @
+Main Bottleneck =
+MAX ( Scenario[Bottleneck] )
+
+// MEASURE | name: Bottleneck US$/t | folder: Scenarios | format: #,0.0
+Bottleneck US$/t =
+SUM ( Scenario[Bottleneck Shadow] )
+
+// MEASURE | name: M1 Shadow | folder: Scenarios | format: #,0.0
+M1 Shadow =
+CALCULATE ( SUM ( Shadow[Shadow USD t] ), Shadow[Constraint] = "mine M1" )
+
+// MEASURE | name: Base Margin | folder: Scenarios | format: #,0.0
+Base Margin =
+CALCULATE ( SUM ( Scenario[Margin USD M] ), Scenario[Scenario Key] = "base", REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Rain Change | folder: Scenarios | format: +0.0;-0.0;0.0
+Rain Change =
+CALCULATE ( SUM ( Scenario[Margin Change Pct] ), Scenario[Scenario Key] = "rain_q1", REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Outage Change | folder: Scenarios | format: +0.0;-0.0;0.0
+Outage Change =
+CALCULATE ( SUM ( Scenario[Margin Change Pct] ), Scenario[Scenario Key] = "rail_outage", REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Price Drop Change | folder: Scenarios | format: +0.0;-0.0;0.0
+Price Drop Change =
+CALCULATE ( SUM ( Scenario[Margin Change Pct] ), Scenario[Scenario Key] = "price_drop", REMOVEFILTERS ( Scenario ) )
+
+// MEASURE | name: Port Expansion Gain | folder: Scenarios | format: #,0.0
+Port Expansion Gain =
+CALCULATE ( SUM ( Scenario[Margin USD M] ), Scenario[Scenario Key] = "port_expansion", REMOVEFILTERS ( Scenario ) )
+    - [Base Margin]
+
+// MEASURE | name: Production 2024 Mt | folder: Production | format: #,0.0
+Production 2024 Mt =
+MAX ( ProductionKPI[Production 2024] )
+
+// MEASURE | name: Production 2025 Mt | folder: Production | format: #,0.0
+Production 2025 Mt =
+MAX ( ProductionKPI[Production 2025] )
+
+// MEASURE | name: Production 9M26 Mt | folder: Production | format: #,0.0
+Production 9M26 Mt =
+MAX ( ProductionKPI[Production 9M26] )
+
+// MEASURE | name: Q1 Seasonal Factor | folder: Production | format: 0.000
+Q1 Seasonal Factor =
+MAX ( ProductionKPI[Q1 Factor Mean] )
+
+// MEASURE | name: Forecast 1Q27 Mt | folder: Production | format: #,0.0
+Forecast 1Q27 Mt =
+MAX ( ProductionKPI[Forecast 1Q27] )
+
+// MEASURE | name: Production Mt | folder: Production | format: #,0.0
+Production Mt =
+SUM ( Production[Production Mt] )
+
+// MEASURE | name: Actual Production | folder: Production | format: #,0.0
+Actual Production =
+CALCULATE ( SUM ( Production[Production Mt] ), Production[Series] = "Actual" )
+
+// MEASURE | name: Forecast Production | folder: Production | format: #,0.0
+Forecast Production =
+CALCULATE ( SUM ( Production[Production Mt] ), Production[Series] = "ETS forecast" )
+
+// MEASURE | name: Lower 80% | folder: Production | format: #,0.0
+Lower 80% =
+SUM ( Production[Lower 80 Mt] )
+
+// MEASURE | name: Upper 80% | folder: Production | format: #,0.0
+Upper 80% =
+SUM ( Production[Upper 80 Mt] )
+
+// MEASURE | name: Weibull Beta | folder: Fleet | format: 0.00
+Weibull Beta =
+MAX ( FleetKPI[Beta] )
+
+// MEASURE | name: Weibull Beta CI | folder: Fleet | format: @
+Weibull Beta CI =
+FORMAT ( MAX ( FleetKPI[Beta Low] ), "0.00" ) & " to "
+    & FORMAT ( MAX ( FleetKPI[Beta High] ), "0.00" )
+
+// MEASURE | name: MTBF | folder: Fleet | format: #,0.0
+MTBF =
+MAX ( FleetKPI[MTBF h] )
+
+// MEASURE | name: Fleet Availability Today | folder: Fleet | format: 0.000
+Fleet Availability Today =
+MAX ( FleetKPI[Availability] )
+
+// MEASURE | name: PM Interval | folder: Fleet | format: #,0
+PM Interval =
+MAX ( FleetKPI[PM Interval h] )
+
+// MEASURE | name: PM Saving | folder: Fleet | format: 0.0
+PM Saving =
+MAX ( FleetKPI[PM Saving Pct] )
+
+// MEASURE | name: Value per Availability Point | folder: Fleet | format: #,0.0
+Value per Availability Point =
+MAX ( FleetKPI[Value per Point] )
+
+// MEASURE | name: Curve Margin | folder: Fleet | format: #,0.0
+Curve Margin =
+SUM ( FleetCurve[Curve Margin USD M] )
+
+// MEASURE | name: Curve Shipped | folder: Fleet | format: #,0.00
+Curve Shipped =
+SUM ( FleetCurve[Curve Shipped Mt] )
+
+// MEASURE | name: Interval h | folder: Fleet | format: #,0
+Interval h =
+SUM ( AgeSensitivity[Interval h] )
+
+// MEASURE | name: Saving % | folder: Fleet | format: 0.0
+Saving % =
+SUM ( AgeSensitivity[Saving Pct] )
+
+// MEASURE | name: Spare Capacity | folder: Plan | format: #,0.00
+Spare Capacity =
+VAR h = [Headroom]
+RETURN
+    IF ( h > 0.005, h )
+
+// MEASURE | name: ETS MAPE Pct | folder: Production | format: 0.0
+ETS MAPE Pct =
+MAX ( ProductionKPI[ETS MAPE] )
+
+// MEASURE | name: Naive MAPE Pct | folder: Production | format: 0.0
+Naive MAPE Pct =
+MAX ( ProductionKPI[Naive MAPE] )
+
+// MEASURE | name: Q1 Factor 2024 | folder: Production | format: 0.000
+Q1 Factor 2024 =
+MAX ( ProductionKPI[Q1 Factor 2024] )
+
+// MEASURE | name: Q1 Factor 2025 | folder: Production | format: 0.000
+Q1 Factor 2025 =
+MAX ( ProductionKPI[Q1 Factor 2025] )
+
+// MEASURE | name: MTTR | folder: Fleet | format: #,0.0
+MTTR =
+MAX ( FleetKPI[MTTR h] )
+
+// MEASURE | name: PM Cost per Hour | folder: Fleet | format: #,0.0
+PM Cost per Hour =
+MAX ( FleetKPI[PM Cost per h] )
+
+// MEASURE | name: RTF Cost per Hour | folder: Fleet | format: #,0.0
+RTF Cost per Hour =
+MAX ( FleetKPI[RTF Cost per h] )
+
+// MEASURE | name: PM Availability | folder: Fleet | format: 0.000
+PM Availability =
+MAX ( FleetKPI[PM Availability] )
+
+// MEASURE | name: Ratio Selected | folder: Fleet | format: 0 | hidden: true
+Ratio Selected =
+SELECTEDVALUE ( CostRatio[Ratio Value], 5 )
+
+// MEASURE | name: Selected Ratio Label | folder: Fleet | format: @
+Selected Ratio Label =
+VAR r = [Ratio Selected]
+RETURN
+    "Failure costs " & r & "x a planned replacement"
+        & IF ( r = 5, " (approved costs: US$ 30,000 vs US$ 6,000)", "" )
+
+// MEASURE | name: Policy Interval | folder: Fleet | format: #,0
+Policy Interval =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Interval h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy PM Cost | folder: Fleet | format: #,0.0
+Policy PM Cost =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio PM Cost per h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy RTF Cost | folder: Fleet | format: #,0.0
+Policy RTF Cost =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio RTF Cost per h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy Saving | folder: Fleet | format: 0.0
+Policy Saving =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Saving Pct] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy Availability | folder: Fleet | format: 0.000
+Policy Availability =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio PM Availability] ), AgeSensitivity[Cost Ratio Value] = r )

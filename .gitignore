@@ -226,3 +226,6 @@ data/raw/*
 
 # Office lock files
 ~$*
+
+# Power BI project: generated locally by dashboard/powerbi/build_tmdl.py, not distributed
+dashboard/powerbi/pbip/

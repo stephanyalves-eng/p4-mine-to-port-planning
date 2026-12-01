@@ -1,0 +1,143 @@
+# P4 Mine-to-port: Power BI semantic model specification.
+#
+# Source of the generated Power Query scripts (build_powerquery.py) and TMDL (build_tmdl.py).
+# Every table loads one CSV written by `python -m src.dashboard_extract` into dashboard/data.
+# Statically checked by tests/test_powerbi.py (columns exist in the CSVs, relationship keys
+# resolve and are unique on the one side, DAX references exist).
+#
+# Scenario is the dimension; Plan and Shadow are per scenario. The other tables are standalone:
+# Vale production with the forecast, two one-row KPI tables, the fleet availability curve and
+# the preventive-interval sensitivity.
+model:
+  name: P4 Mine-to-port
+  culture: en-US
+  data_root_parameter: DataRoot      # absolute path of dashboard/data
+  measures_table: _Measures
+  synthetic_notice: "Fictional network and fleet scaled to public Vale and World Bank data."
+
+tables:
+  - name: Scenario
+    kind: dimension
+    file: sop_kpis
+    columns:
+      - {source: key,                     name: Scenario Key,      type: text, key: true, hidden: true}
+      - {source: order,                   name: Scenario Order,    type: int,  hidden: true}
+      - {source: scenario,                name: Scenario,          type: text, sort_by: Scenario Order}
+      - {source: shipped_mt_month,        name: Shipped Mt,        type: decimal}
+      - {source: margin_usd_m_month,      name: Margin USD M,      type: decimal}
+      - {source: margin_change_pct,       name: Margin Change Pct, type: decimal}
+      - {source: bottleneck,              name: Bottleneck,        type: text}
+      - {source: bottleneck_shadow_usd_t, name: Bottleneck Shadow, type: decimal}
+
+  - name: Plan
+    kind: fact
+    file: sop_capacity_plan
+    grain: scenario x node
+    columns:
+      - {source: key,               name: Scenario Key,    type: text, hidden: true}
+      - {source: group,             name: Group,           type: text}
+      - {source: node_label,        name: Node,            type: text}
+      - {source: capacity_mt_month, name: Capacity Mt,     type: decimal}
+      - {source: plan_mt_month,     name: Plan Mt,         type: decimal}
+      - {source: utilization_pct,   name: Utilization Pct, type: decimal}
+      - {source: shadow_usd_t,      name: Node Shadow,     type: decimal}
+
+  - name: Shadow
+    kind: fact
+    file: sop_shadow_prices
+    grain: scenario x constraint
+    columns:
+      - {source: key,          name: Scenario Key, type: text, hidden: true}
+      - {source: constraint,   name: Constraint,   type: text}
+      - {source: kind,         name: Kind,         type: text}
+      - {source: shadow_usd_t, name: Shadow USD t, type: decimal}
+      - {source: binding,      name: Binding,      type: bool}
+
+  - name: Production
+    kind: fact
+    file: vale_production
+    grain: quarter x series
+    columns:
+      - {source: quarter,       name: Quarter,       type: text}
+      - {source: quarter_start, name: Quarter Start, type: date}
+      - {source: year,          name: Year,          type: int}
+      - {source: series,        name: Series,        type: text}
+      - {source: production_mt, name: Production Mt, type: decimal}
+      - {source: lower_80_mt,   name: Lower 80 Mt,   type: decimal}
+      - {source: upper_80_mt,   name: Upper 80 Mt,   type: decimal}
+
+  - name: ProductionKPI
+    kind: fact
+    file: production_kpis
+    grain: one row
+    columns:
+      - {source: production_2024_mt,   name: Production 2024,  type: decimal}
+      - {source: production_2025_mt,   name: Production 2025,  type: decimal}
+      - {source: production_9m26_mt,   name: Production 9M26,  type: decimal}
+      - {source: q1_factor_2024,       name: Q1 Factor 2024,   type: decimal}
+      - {source: q1_factor_2025,       name: Q1 Factor 2025,   type: decimal}
+      - {source: q1_factor_mean,       name: Q1 Factor Mean,   type: decimal}
+      - {source: guidance_2026_low_mt, name: Guidance Low,     type: decimal}
+      - {source: guidance_2026_high_mt, name: Guidance High,   type: decimal}
+      - {source: forecast_1q27_mt,     name: Forecast 1Q27,    type: decimal}
+      - {source: ets_mape_pct,         name: ETS MAPE,         type: decimal}
+      - {source: naive_mape_pct,       name: Naive MAPE,       type: decimal}
+
+  - name: FleetKPI
+    kind: fact
+    file: fleet_kpis
+    grain: one row
+    columns:
+      - {source: beta,                        name: Beta,              type: decimal}
+      - {source: beta_low,                    name: Beta Low,          type: decimal}
+      - {source: beta_high,                   name: Beta High,         type: decimal}
+      - {source: eta_h,                       name: Eta h,             type: decimal}
+      - {source: mtbf_h,                      name: MTBF h,            type: decimal}
+      - {source: mttr_h,                      name: MTTR h,            type: decimal}
+      - {source: availability,                name: Availability,      type: decimal}
+      - {source: pm_interval_h,               name: PM Interval h,     type: decimal}
+      - {source: pm_cost_per_h,               name: PM Cost per h,     type: decimal}
+      - {source: rtf_cost_per_h,              name: RTF Cost per h,    type: decimal}
+      - {source: pm_saving_pct,               name: PM Saving Pct,     type: decimal}
+      - {source: pm_availability,             name: PM Availability,   type: decimal}
+      - {source: value_per_point_usd_m_month, name: Value per Point,   type: decimal}
+
+  - name: FleetCurve
+    kind: fact
+    file: fleet_curve
+    grain: availability level
+    columns:
+      - {source: availability,       name: Fleet Availability, type: decimal}
+      - {source: factor,             name: Capacity Factor,    type: decimal}
+      - {source: shipped_mt_month,   name: Curve Shipped Mt,   type: decimal}
+      - {source: margin_usd_m_month, name: Curve Margin USD M, type: decimal}
+
+  - name: AgeSensitivity
+    kind: fact
+    file: age_sensitivity
+    grain: cost ratio
+    columns:
+      - {source: ratio,       name: Cost Ratio Value, type: int, hidden: true}
+      - {source: ratio_label, name: Cost Ratio,     type: text, sort_by: Cost Ratio Value}
+      - {source: interval_h,  name: Interval h,     type: decimal}
+      - {source: saving_pct,  name: Saving Pct,     type: decimal}
+      - {source: pm_cost_per_h,   name: Ratio PM Cost per h,  type: decimal}
+      - {source: rtf_cost_per_h,  name: Ratio RTF Cost per h, type: decimal}
+      - {source: pm_availability, name: Ratio PM Availability, type: decimal}
+      - {source: chosen,      name: Chosen,         type: bool}
+
+  # Disconnected copy of the cost ratios that feeds the Fleet page slicer: picking a ratio
+  # drives the policy cards without filtering the chart that compares all the ratios.
+  - name: CostRatio
+    kind: dimension
+    file: age_sensitivity
+    columns:
+      - {source: ratio,       name: Ratio Value, type: int, key: true, hidden: true}
+      - {source: ratio_label, name: Ratio,       type: text, sort_by: Ratio Value}
+
+# from (many side) -> to (one side). All single-direction, many-to-one.
+relationships:
+  - {from: Plan.Scenario Key,   to: Scenario.Scenario Key}
+  - {from: Shadow.Scenario Key, to: Scenario.Scenario Key}
+
+hierarchies: []
