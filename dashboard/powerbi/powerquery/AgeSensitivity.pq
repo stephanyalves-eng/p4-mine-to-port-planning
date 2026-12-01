@@ -2,8 +2,8 @@
 // Public Vale and World Bank data, fictional network and fleet (see data/README.md).
 let
     Source = Table.PromoteHeaders(Csv.Document(File.Contents(DataRoot & "\age_sensitivity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
-    Selected = Table.SelectColumns(Source, {"ratio", "ratio_label", "interval_h", "saving_pct", "chosen"}),
-    Typed = Table.TransformColumnTypes(Selected, {{"ratio", Int64.Type}, {"ratio_label", type text}, {"interval_h", type number}, {"saving_pct", type number}, {"chosen", type logical}}, "en-US"),
-    Renamed = Table.RenameColumns(Typed, {{"ratio", "Cost Ratio Value"}, {"ratio_label", "Cost Ratio"}, {"interval_h", "Interval h"}, {"saving_pct", "Saving Pct"}, {"chosen", "Chosen"}})
+    Selected = Table.SelectColumns(Source, {"ratio", "ratio_label", "interval_h", "saving_pct", "pm_cost_per_h", "rtf_cost_per_h", "pm_availability", "chosen"}),
+    Typed = Table.TransformColumnTypes(Selected, {{"ratio", Int64.Type}, {"ratio_label", type text}, {"interval_h", type number}, {"saving_pct", type number}, {"pm_cost_per_h", type number}, {"rtf_cost_per_h", type number}, {"pm_availability", type number}, {"chosen", type logical}}, "en-US"),
+    Renamed = Table.RenameColumns(Typed, {{"ratio", "Cost Ratio Value"}, {"ratio_label", "Cost Ratio"}, {"interval_h", "Interval h"}, {"saving_pct", "Saving Pct"}, {"pm_cost_per_h", "Ratio PM Cost per h"}, {"rtf_cost_per_h", "Ratio RTF Cost per h"}, {"pm_availability", "Ratio PM Availability"}, {"chosen", "Chosen"}})
 in
     Renamed

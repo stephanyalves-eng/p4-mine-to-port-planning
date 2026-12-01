@@ -78,19 +78,20 @@ pages:
     visuals:
       - {id: title, type: textbox, text: Fleet Reliability, pos: [0, 0, 1280, 56]}
       - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
-      - {id: q_text, type: textbox, text: "Truck failures fitted with a Weibull model; the preventive policy and availability feed the LP.", pos: [20, 100, 1240, 58]}
+      - {id: f_ratio, type: slicer, title: Failure cost vs planned replacement, columns: ["CostRatio[Ratio]"], mode: dropdown, pos: [20, 100, 240, 58], alt: Slicer for the ratio of failure cost to planned replacement cost}
+      - {id: a_ratio, type: card, title: Selected cost ratio, measures: [Selected Ratio Label], pos: [272, 100, 988, 58], alt: Cost ratio used by the policy figures on this page}
       - {id: k_beta, type: card, title: Weibull shape (beta), measures: [Weibull Beta], pos: [20, 164, 238, 78], alt: Fitted Weibull shape parameter; above one means wear-out}
       - {id: k_mtbf, type: card, title: MTBF (operating hours), measures: [MTBF], pos: [270, 164, 238, 78], alt: Mean time between failures in operating hours}
       - {id: k_avail, type: card, title: Availability today, measures: [Fleet Availability Today], pos: [520, 164, 238, 78], alt: Inherent fleet availability when running to failure}
-      - {id: k_pm, type: card, title: Optimal replacement age (h), measures: [PM Interval], pos: [770, 164, 238, 78], alt: Optimal preventive replacement age in operating hours}
+      - {id: k_pm, type: card, title: Optimal replacement age (h), measures: [Policy Interval], pos: [770, 164, 238, 78], alt: Optimal preventive replacement age in operating hours}
       - {id: k_value, type: card, title: +1 pt availability (US$ M), measures: [Value per Availability Point], pos: [1020, 164, 238, 78], alt: Margin gained per extra point of fleet availability}
       - {id: p_curve, type: lineChart, title: LP margin against fleet availability (US$ M per month), columns: ["FleetCurve[Fleet Availability]"], measures: [Curve Margin], tooltip_measures: [Curve Shipped], zero_baseline: false, pos: [20, 252, 620, 204], alt: Line chart of the monthly margin as fleet availability rises from 0.85 to 0.95}
       - {id: p_interval, type: clusteredBarChart, title: Optimal replacement age by cost ratio (h), columns: ["AgeSensitivity[Cost Ratio]"], measures: [Interval h], tooltip_measures: [Saving %], pos: [652, 252, 608, 204], alt: Bar chart of the optimal preventive replacement age for corrective over preventive cost ratios of 2 to 10}
-      - {id: s_note, type: textbox, heading: Reading the fleet, text: "Weibull shape above 1: the failure rate rises with age, so replacing early can pay.\nAt a cost ratio of 5 the optimum is every 134 operating hours, 22% cheaper per hour than running to failure.\nEach point of fleet availability adds mine capacity until about 0.92, where the railway fills.", pos: [652, 468, 608, 216]}
+      - {id: s_note, type: textbox, heading: Reading the fleet, text: "Weibull shape above 1: the failure rate rises with age, so replacing early can pay.\nPick a cost ratio above: a dearer failure shortens the interval and saves more per hour, but the extra planned stops can pull availability below today's.\nEach point of fleet availability adds mine capacity until about 0.92, where the railway fills.", pos: [652, 468, 608, 216]}
       - {id: c_beta_ci, type: card, title: "Weibull shape, 95% interval", measures: [Weibull Beta CI], pos: [20, 468, 298, 102], alt: 95 percent confidence interval of the Weibull shape}
-      - {id: c_mttr, type: card, title: MTTR (hours), measures: [MTTR], pos: [330, 468, 310, 102], alt: Mean time to repair in hours}
-      - {id: c_pm_cost, type: card, title: "Cost per hour, preventive (US$)", measures: [PM Cost per Hour], pos: [20, 582, 298, 102], alt: Maintenance cost per operating hour with replacement every 134 hours}
-      - {id: c_rtf_cost, type: card, title: "Cost per hour, run to failure (US$)", measures: [RTF Cost per Hour], pos: [330, 582, 310, 102], alt: Maintenance cost per operating hour when running to failure}
+      - {id: c_avail, type: card, title: Availability with this policy, measures: [Policy Availability], pos: [330, 468, 310, 102], alt: Fleet availability with preventive replacement at the optimal age and 8-hour planned stops}
+      - {id: c_pm_cost, type: card, title: "Cost per hour, preventive (US$)", measures: [Policy PM Cost], pos: [20, 582, 298, 102], alt: Maintenance cost per operating hour with replacement at the optimal age}
+      - {id: c_rtf_cost, type: card, title: "Cost per hour, run to failure (US$)", measures: [Policy RTF Cost], pos: [330, 582, 310, 102], alt: Maintenance cost per operating hour when running to failure}
       - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
 
   - id: methodology

@@ -121,7 +121,19 @@ tables:
       - {source: ratio_label, name: Cost Ratio,     type: text, sort_by: Cost Ratio Value}
       - {source: interval_h,  name: Interval h,     type: decimal}
       - {source: saving_pct,  name: Saving Pct,     type: decimal}
+      - {source: pm_cost_per_h,   name: Ratio PM Cost per h,  type: decimal}
+      - {source: rtf_cost_per_h,  name: Ratio RTF Cost per h, type: decimal}
+      - {source: pm_availability, name: Ratio PM Availability, type: decimal}
       - {source: chosen,      name: Chosen,         type: bool}
+
+  # Disconnected copy of the cost ratios that feeds the Fleet page slicer: picking a ratio
+  # drives the policy cards without filtering the chart that compares all the ratios.
+  - name: CostRatio
+    kind: dimension
+    file: age_sensitivity
+    columns:
+      - {source: ratio,       name: Ratio Value, type: int, key: true, hidden: true}
+      - {source: ratio_label, name: Ratio,       type: text, sort_by: Ratio Value}
 
 # from (many side) -> to (one side). All single-direction, many-to-one.
 relationships:

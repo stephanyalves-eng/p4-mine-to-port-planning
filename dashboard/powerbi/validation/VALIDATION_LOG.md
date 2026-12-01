@@ -42,3 +42,17 @@ Evaluated once per scenario key. Python: `reports/tables/scenarios.csv` and `fle
 ## On screen
 
 With the slicer on "Rail outage, 10 days", the S&OP Plan page showed margin 1067.2, shipped 19.17 Mt, change -28.0%, bottleneck rail at 47.2 US$/t, and the railway, port PO1, plant P1, mine M1 and pellet feed demand at 100% utilization, as in the Python output.
+
+## Fleet page cost-ratio slicer
+
+`CostRatio` is a disconnected copy of the cost ratios: the slicer drives the policy measures and leaves the ratio chart unfiltered. Evaluated once per ratio (Python: `dashboard/data/age_sensitivity.csv`; the 5x row equals `age_replacement.json` and `fleet_lp.json`).
+
+| Ratio | Interval (h) | Cost/h preventive | Cost/h run to failure | Saving (%) | Availability | Bars shown | Match |
+|---|---|---|---|---|---|---|---|
+| 2 | 317.153 | 53.0206 | 54.0068 | 1.826 | 0.90747 | 5 | yes |
+| 3 | 202.839 | 73.5642 | 81.0101 | 9.191 | 0.91057 | 5 | yes |
+| 5 | 134.247 | 104.9676 | 135.0169 | 22.256 | 0.90634 | 5 | yes |
+| 8 | 97.389 | 141.2717 | 216.027 | 34.605 | 0.89578 | 5 | yes |
+| 10 | 84.489 | 161.7021 | 270.0338 | 40.118 | 0.88866 | 5 | yes |
+
+With no ratio selected the cards show the approved 5x policy. On screen, picking "Cf/Cp = 10" showed 84 h, availability 0.889, US$ 161.7 and US$ 270.0 per hour, with all five bars still in the chart.

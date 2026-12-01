@@ -43,6 +43,7 @@ COMPACT_CARDS = {
     "status": 11,
     "title": 18,
     "a_scenario": 16,
+    "a_ratio": 14,
 }
 
 

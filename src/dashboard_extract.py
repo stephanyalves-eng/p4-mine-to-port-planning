@@ -20,8 +20,10 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
-from src.fleet_lp import availability_factor, pm_availability
+from src.age_replacement import COSTS_YAML, cost_rate, run_to_failure_rate
+from src.fleet_lp import availability_factor, availability_with_pm, pm_availability
 from src.forecast import SUMMARY_JSON as FORECAST_JSON
 from src.lp_model import Result, solve
 from src.network import load_network
@@ -214,19 +216,34 @@ def fleet_curve() -> pd.DataFrame:
 
 
 def age_sensitivity() -> pd.DataFrame:
-    """Optimal preventive interval and saving by cost ratio (issue #10)."""
+    """Preventive policy by cost ratio (issue #10): interval, saving, cost per hour and
+    availability. Cp stays at the approved preventive cost; Cf = ratio x Cp."""
     age = json.loads(AGE_JSON.read_text())
-    chosen = age["corrective_cost"] / age["preventive_cost"]
-    rows = [
-        {
-            "ratio": r["ratio"],
-            "ratio_label": f"Cf/Cp = {r['ratio']}",
-            "interval_h": r["interval_h"],
-            "saving_pct": r["saving_pct"],
-            "chosen": r["ratio"] == chosen,
-        }
-        for r in age["sensitivity"]
-    ]
+    rel = json.loads(RELIABILITY_JSON.read_text())
+    costs = yaml.safe_load(COSTS_YAML.read_text())
+    beta, eta, cp = age["beta"], age["eta_h"], age["preventive_cost"]
+    chosen = age["corrective_cost"] / cp
+    rows = []
+    for r in age["sensitivity"]:
+        cf = r["ratio"] * cp
+        interval = r["interval_h"]
+        rows.append(
+            {
+                "ratio": r["ratio"],
+                "ratio_label": f"Cf/Cp = {r['ratio']}",
+                "interval_h": interval,
+                "saving_pct": r["saving_pct"],
+                "pm_cost_per_h": round(cost_rate(interval, beta, eta, cp, cf), 4),
+                "rtf_cost_per_h": round(run_to_failure_rate(beta, eta, cf), 4),
+                "pm_availability": round(
+                    availability_with_pm(
+                        beta, eta, interval, rel["mttr_h"], costs["pm_duration_h"]
+                    ),
+                    5,
+                ),
+                "chosen": r["ratio"] == chosen,
+            }
+        )
     return pd.DataFrame(rows)
 
 

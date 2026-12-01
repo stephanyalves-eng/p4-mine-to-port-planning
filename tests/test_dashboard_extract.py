@@ -96,3 +96,17 @@ def test_committed_files_match_a_fresh_build(tables):
         saved = pd.read_csv(OUT_DIR / name)
         fresh = pd.read_csv(io.StringIO(df.to_csv(index=False)))
         pd.testing.assert_frame_equal(saved, fresh, check_dtype=False, atol=1e-6, obj=name)
+
+
+def test_cost_ratio_rows_match_the_approved_policy(tables):
+    s = tables["age_sensitivity.csv"].set_index("ratio")
+    age = json.loads((TABLES / "age_replacement.json").read_text())
+    fleet = json.loads((TABLES / "fleet_lp.json").read_text())["pm_policy"]
+    chosen = s.loc[5]
+    assert bool(chosen["chosen"])
+    assert chosen["interval_h"] == pytest.approx(age["interval_h"])
+    assert chosen["pm_cost_per_h"] == pytest.approx(age["cost_per_hour"], abs=1e-3)
+    assert chosen["rtf_cost_per_h"] == pytest.approx(age["run_to_failure_cost_per_hour"], abs=1e-3)
+    assert chosen["pm_availability"] == pytest.approx(fleet["availability"], abs=1e-4)
+    # Run-to-failure cost scales with the failure cost: Cf = ratio x Cp.
+    assert s.loc[10, "rtf_cost_per_h"] == pytest.approx(2 * s.loc[5, "rtf_cost_per_h"], rel=1e-4)

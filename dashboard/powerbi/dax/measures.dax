@@ -261,3 +261,44 @@ MAX ( FleetKPI[RTF Cost per h] )
 // MEASURE | name: PM Availability | folder: Fleet | format: 0.000
 PM Availability =
 MAX ( FleetKPI[PM Availability] )
+
+// MEASURE | name: Ratio Selected | folder: Fleet | format: 0 | hidden: true
+Ratio Selected =
+SELECTEDVALUE ( CostRatio[Ratio Value], 5 )
+
+// MEASURE | name: Selected Ratio Label | folder: Fleet | format: @
+Selected Ratio Label =
+VAR r = [Ratio Selected]
+RETURN
+    "Failure costs " & r & "x a planned replacement"
+        & IF ( r = 5, " (approved costs: US$ 30,000 vs US$ 6,000)", "" )
+
+// MEASURE | name: Policy Interval | folder: Fleet | format: #,0
+Policy Interval =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Interval h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy PM Cost | folder: Fleet | format: #,0.0
+Policy PM Cost =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio PM Cost per h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy RTF Cost | folder: Fleet | format: #,0.0
+Policy RTF Cost =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio RTF Cost per h] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy Saving | folder: Fleet | format: 0.0
+Policy Saving =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Saving Pct] ), AgeSensitivity[Cost Ratio Value] = r )
+
+// MEASURE | name: Policy Availability | folder: Fleet | format: 0.000
+Policy Availability =
+VAR r = [Ratio Selected]
+RETURN
+    CALCULATE ( SUM ( AgeSensitivity[Ratio PM Availability] ), AgeSensitivity[Cost Ratio Value] = r )

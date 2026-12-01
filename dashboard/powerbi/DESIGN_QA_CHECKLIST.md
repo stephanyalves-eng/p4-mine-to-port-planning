@@ -11,6 +11,7 @@ This is the SDL standard checklist (`reference/DESIGN_QA_CHECKLIST.md`), run on 
 - [x] A full refresh from `DataRoot` loads all 8 tables.
 - [x] The scenario slicer filters as expected: "Rail outage, 10 days" gives margin 1067.2, shipped 19.17 Mt and rail at 47.2 US$/t, as in Python.
 - [x] With no scenario selected the S&OP Plan page shows the base month, not a sum over scenarios.
+- [x] Fleet page: the cost-ratio slicer drives the replacement age, cost per hour and availability cards (checked on screen at 10x and by DAX for all five ratios); the ratio chart keeps all five bars because the slicer table is disconnected. With no ratio selected the page shows the approved 5x policy.
 - [ ] Every scenario was not operated on screen; the other six were checked by DAX query only.
 
 ## Brand and layout (Stephany Alves Design System)
