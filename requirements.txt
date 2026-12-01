@@ -10,3 +10,5 @@ pulp>=3,<4
 statsmodels
 scipy
 matplotlib
+reportlab
+pypdfium2
