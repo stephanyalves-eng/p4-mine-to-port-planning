@@ -27,6 +27,7 @@ SERIF, SANS, MONO = "Newsreader", "IBM Plex Sans", "IBM Plex Mono"
 SCHEMA_VISUAL = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 
 LOGO_SRC = HERE / "assets" / "brand" / "sa-monogram-c2-forest.svg"
+HERO_SRC = HERE / "assets" / "brand" / "home-hero.jpg"  # built by build_cover.py
 LOGO_FOREST_FILL = "#0B302B"  # the fill inside the official SVG that is swapped on dark backgrounds
 TITLE = "Mine-to-Port Planning"
 
@@ -70,6 +71,7 @@ def resources() -> dict[str, str | bytes]:
     for name in ICONS:
         for cname, color in ICON_COLORS.items():
             files[f"icon-{name}-{cname}.svg"] = icon_svg(name, color)
+    files["home-hero.jpg"] = HERO_SRC.read_bytes()
     return files
 
 
@@ -157,29 +159,36 @@ def _t(text: str, family: str, size: str, color: str, weight: str | None = None)
     return (text, st)
 
 
-HOME_KPIS = [  # (card title, measure, alt text)
-    ("Base margin (US$ M/month)", "Base Margin", "Monthly margin of the base plan"),
+# The cover picture runs left to right through the chain the model plans. Each stage is named on
+# the strip at the bottom of the picture, and the KPI in the column below it belongs to that stage.
+STAGES = [  # (label, x, width): aligned with the KPI columns below the picture
+    ("Open-pit mines and haul trucks", 20, 488),
+    ("Processing plants", 520, 238),
+    ("Railway", 770, 238),
+    ("Port and ore carriers", 1020, 240),
+]
+HOME_KPIS = [  # (card title, measure, alt text), left to right under the stages
     (
         "Mine M1 shadow price (US$/t)",
         "Bottleneck Shadow",
         "Margin per extra tonne of high-grade mine M1, the bottleneck of the base month",
     ),
     (
-        "+1 pt fleet availability (US$ M)",
+        "Truck fleet +1 pt (US$ M)",
         "Value per Availability Point",
         "Margin gained per extra point of truck fleet availability",
     ),
+    ("Network margin (US$ M)", "Base Margin", "Monthly margin of the base plan"),
     (
-        "Port PO1 +30 Mt/year (US$ M)",
+        "Rail 10-day outage (% margin)",
+        "Outage Change",
+        "Margin change with the railway down 10 days",
+    ),
+    (
+        "Port PO1 +30 Mt/yr (US$ M)",
         "Port Expansion Gain",
         "Margin gained by expanding port PO1 by 30 million tonnes a year",
     ),
-]
-CAPS = [
-    ("layers", "Linear\nProgramming"),
-    ("grid", "Scenario\nPlanning"),
-    ("chart", "Production\nForecast"),
-    ("shield", "Fleet\nReliability"),
 ]
 CARDS = [  # (target page, icon, title, description)
     ("plan", "layers", "S&OP\nPlan", "The monthly plan, what binds and its value."),
@@ -191,7 +200,10 @@ CARDS = [  # (target page, icon, title, description)
 
 
 def home_page() -> dict:
-    """The Home page. Text boxes are sized with room for Desktop's inner padding (about 14 px)."""
+    """The Home page: the chain in one picture, the question, one KPI per stage, then navigation.
+
+    Text boxes are sized with room for Desktop's inner padding (about 14 px).
+    """
     m = meta()
     v: list[dict] = []
     # the page title text box is the full-width Deep Forest band; logo and wordmark sit on it
@@ -209,86 +221,74 @@ def home_page() -> dict:
     v += [{**b, "id": "h_" + b["id"][2:]} for b in brand]
     v.append(
         _spec(
-            "h_label",
-            "rich",
-            [20, 72, 256, 34],
-            fill=FOREST,
-            radius=6,
-            paras=[[_t("  PROJECT 04  |  MINE-TO-PORT", MONO, "9pt", IVORY)]],
+            "h_cover",
+            "image",
+            [0, 56, 1280, 240],
+            res="home-hero.jpg",
+            alt=(
+                "Illustration of the planned chain, left to right: open-pit mines with haul "
+                "trucks, processing plants, an ore train and a port loading two ore carriers"
+            ),
         )
     )
+    for i, (label, x, w) in enumerate(STAGES):
+        v.append(
+            _spec(
+                f"h_stage_{i}",
+                "rich",
+                [x, 264, w, 32],
+                paras=[[_t(label, SANS, "10pt", IVORY, "bold")]],
+            )
+        )
     v.append(
         _spec(
             "h_hero_title",
             "rich",
-            [20, 108, 610, 80],
-            paras=[[_t("Which constraint to relieve?", SERIF, "30pt", FOREST)]],
+            [20, 304, 560, 56],
+            paras=[[_t("Which constraint to relieve?", SERIF, "26pt", FOREST)]],
         )
     )
     v.append(
         _spec(
             "h_hero_text",
             "rich",
-            [20, 196, 600, 66],
+            [600, 308, 660, 52],
             paras=[
                 [
                     _t(
-                        "A linear program allocates 3 mines, 2 plants, a railway and 2 ports at "
-                        "Vale's scale; shadow prices rank where to invest, and truck fleet "
-                        "reliability sets mine capacity.",
+                        "A linear program plans one month of the chain above at Vale's scale. "
+                        "Each figure below sits under the stage it measures; shadow prices rank "
+                        "where the next tonne of margin comes from.",
                         SANS,
-                        "12pt",
+                        "10pt",
                         INK,
                     )
                 ]
             ],
         )
     )
-    # right half: headline KPI cards (data visuals, so they follow the model)
     for i, (title, measure, alt) in enumerate(HOME_KPIS):
-        x, y = 660 + (i % 2) * 306, 108 + (i // 2) * 104
-        v.append(
-            _spec(f"h_kpi_{i}", "card", [x, y, 294, 92], title=title, measures=[measure], alt=alt)
-        )
-    for i, (ic, label) in enumerate(CAPS):
-        x = 20 + i * 150
         v.append(
             _spec(
-                f"h_cap_icon_{i}",
-                "image",
-                [x + 50, 314, 28, 28],
-                res=f"icon-{ic}-forest.svg",
-                alt=label.replace("\n", " "),
-            )
-        )
-        v.append(
-            _spec(
-                f"h_cap_text_{i}",
-                "rich",
-                [x, 344, 142, 56],
-                align="center",
-                paras=[[_t(line, SANS, "10pt", INK)] for line in label.split("\n")],
+                f"h_kpi_{i}",
+                "card",
+                [20 + i * 250, 368, 238, 84],
+                title=title,
+                measures=[measure],
+                alt=alt,
             )
         )
     v.append(
         _spec(
             "h_nav_title",
             "rich",
-            [20, 400, 600, 44],
-            paras=[[_t("Navigate the analysis", SERIF, "18pt", FOREST)]],
+            [20, 462, 600, 36],
+            paras=[[_t("Navigate the analysis", SERIF, "16pt", FOREST)]],
         )
     )
-    v.append(
-        _spec(
-            "h_nav_sub",
-            "rich",
-            [20, 442, 600, 32],
-            paras=[[_t("Select a page to explore the analyses.", SANS, "10pt", MUTED)]],
-        )
-    )
-    top = 480
+    top = 502
     for i, (target, ic, title, desc) in enumerate(CARDS):
-        x = 20 + i * 251
+        x = 20 + i * 250
         flat = " ".join(title.split())
         # three visuals per card: one filled, rounded text box (title and description, with a spacer
         # line where the icon sits), the icon, and a transparent button on top that makes the whole
@@ -297,11 +297,11 @@ def home_page() -> dict:
             _spec(
                 f"h_card_{i}",
                 "rich",
-                [x, top, 238, 150],
+                [x, top, 238, 132],
                 fill=FOREST,
                 radius=6,
-                paras=[[_t(" ", SANS, "20pt", IVORY)]]
-                + [[_t(line, SANS, "12pt", IVORY, "bold")] for line in title.split("\n")]
+                paras=[[_t(" ", SANS, "16pt", IVORY)]]
+                + [[_t(line, SANS, "11pt", IVORY, "bold")] for line in title.split("\n")]
                 + [[_t(desc, SANS, "9pt", SAGE_LIGHT)]],
             )
         )
@@ -309,7 +309,7 @@ def home_page() -> dict:
             _spec(
                 f"h_card_icon_{i}",
                 "image",
-                [x + 6, top + 10, 28, 28],
+                [x + 6, top + 8, 24, 24],
                 res=f"icon-{ic}-ivory.svg",
                 alt=flat,
             )
@@ -318,7 +318,7 @@ def home_page() -> dict:
             _spec(
                 f"h_card_btn_{i}",
                 "nav",
-                [x, top, 238, 150],
+                [x, top, 238, 132],
                 target=target,
                 label="",
                 style="ghost",
@@ -336,7 +336,7 @@ def home_page() -> dict:
             _spec(
                 f"h_meta_{i}",
                 "rich",
-                [x, 636, 400, 50],
+                [x, 640, 400, 48],
                 paras=[[_t(head, SANS, "9pt", FOREST, "bold")], [_t(text, SANS, "9pt", INK)]],
             )
         )

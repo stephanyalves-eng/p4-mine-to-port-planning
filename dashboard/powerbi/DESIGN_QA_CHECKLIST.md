@@ -25,6 +25,7 @@ This is the SDL standard checklist (`reference/DESIGN_QA_CHECKLIST.md`), run on 
   - Fleet: the cost-ratio table repeated the bar chart; cards now show the beta interval, MTTR and the cost per hour with and without preventive replacement.
 - [x] Titles and alt texts are complete: unquoted commas in the page spec had cut "Holdout error, ETS" to "Holdout error"; they are quoted now and a test rejects unknown keys in the spec.
 - [x] The KPI row is aligned on the four analysis pages.
+- [x] Home: the cover picture shows the chain left to right (mines and trucks, plants, railway, port); each stage is named on its bottom strip, and the KPI below each label belongs to that stage. The capability icons were dropped: the picture does their job.
 - [ ] Contrast was not recomputed; the theme is the P1 theme with the same tokens.
 
 ## Navigation

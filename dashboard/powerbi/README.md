@@ -22,6 +22,7 @@ The Power BI file is not distributed: the published link is the way to see it. T
 | Measures | `dax/measures.dax` | `build_tmdl.py` |
 | Pages and visuals | `report/pages.yaml` (Home in `build_chrome.py`) | `build_pages.py`, called by `build_tmdl.py` |
 | Theme | `tokens.json` | `build_theme.py` |
+| Home cover picture | source illustration, cropped to the 1280 x 240 band with a label strip | `build_cover.py` → `assets/brand/home-hero.jpg` |
 
 To open it locally:
 
