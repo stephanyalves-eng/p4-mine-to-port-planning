@@ -1,0 +1,62 @@
+{
+  "base_margin_usd_m_month": 1481.6429,
+  "base_rail_slack_mt_year": 3.5714,
+  "steps": [
+    {
+      "label": "M1 +2 Mt/year",
+      "margin_change_usd_m_month": 11.7286,
+      "margin_change_usd_m_year": 140.743,
+      "shipped_mt_year_change": 2.2857,
+      "m1_shadow_usd_t": 70.3714,
+      "rail_shadow_usd_t": 0.0
+    },
+    {
+      "label": "M1 +6 Mt/year",
+      "margin_change_usd_m_month": 24.5238,
+      "margin_change_usd_m_year": 294.286,
+      "shipped_mt_year_change": 3.5714,
+      "m1_shadow_usd_t": 5.0,
+      "rail_shadow_usd_t": 45.2
+    },
+    {
+      "label": "Port PO1 +30 Mt/year",
+      "margin_change_usd_m_month": 5.0,
+      "margin_change_usd_m_year": 60.0,
+      "shipped_mt_year_change": 0.0,
+      "m1_shadow_usd_t": 70.3714,
+      "rail_shadow_usd_t": 0.0
+    },
+    {
+      "label": "M1 +3.6 and rail +3.6 Mt/year",
+      "margin_change_usd_m_month": 21.1114,
+      "margin_change_usd_m_year": 253.337,
+      "shipped_mt_year_change": 4.1143,
+      "m1_shadow_usd_t": 70.3714,
+      "rail_shadow_usd_t": 0.0
+    },
+    {
+      "label": "M1 +6 and rail +6 Mt/year",
+      "margin_change_usd_m_month": 35.1857,
+      "margin_change_usd_m_year": 422.229,
+      "shipped_mt_year_change": 6.8571,
+      "m1_shadow_usd_t": 70.3714,
+      "rail_shadow_usd_t": 0.0
+    },
+    {
+      "label": "M1 +12 and rail +12 Mt/year",
+      "margin_change_usd_m_month": 45.8571,
+      "margin_change_usd_m_year": 550.286,
+      "shipped_mt_year_change": 8.5714,
+      "m1_shadow_usd_t": 5.0,
+      "rail_shadow_usd_t": 0.0
+    }
+  ],
+  "package": {
+    "label": "M1 +6 and rail +6 Mt/year",
+    "margin_change_usd_m_month": 35.1857,
+    "margin_change_usd_m_year": 422.229,
+    "shipped_mt_year_change": 6.8571,
+    "m1_shadow_usd_t": 70.3714,
+    "rail_shadow_usd_t": 0.0
+  }
+}
