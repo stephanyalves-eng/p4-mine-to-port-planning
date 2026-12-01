@@ -1,0 +1,6 @@
+ratio,ratio_label,interval_h,saving_pct,chosen
+2,Cf/Cp = 2,317.153,1.826,False
+3,Cf/Cp = 3,202.839,9.191,False
+5,Cf/Cp = 5,134.247,22.256,True
+8,Cf/Cp = 8,97.389,34.605,False
+10,Cf/Cp = 10,84.489,40.118,False

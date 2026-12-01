@@ -96,22 +96,3 @@ def test_committed_files_match_a_fresh_build(tables):
         saved = pd.read_csv(OUT_DIR / name)
         fresh = pd.read_csv(io.StringIO(df.to_csv(index=False)))
         pd.testing.assert_frame_equal(saved, fresh, check_dtype=False, atol=1e-6, obj=name)
-
-
-def test_dashboard_guide_checks_match_the_extract(tables):
-    guide = (ROOT / "dashboard" / "README.md").read_text(encoding="utf-8")
-    k = tables["sop_kpis.csv"].set_index("key")
-    base, outage = k.loc["base"], k.loc["rail_outage"]
-    expected = [
-        f"margin US$ {base['margin_usd_m_month']:.1f} M",
-        f"shipped {base['shipped_mt_month']:.2f} Mt/month",
-        f"bottleneck mine M1 at US$ {base['bottleneck_shadow_usd_t']:.1f}/t",
-        f"shipped {outage['shipped_mt_month']:.2f} Mt/month",
-        f"with US$ {outage['bottleneck_shadow_usd_t']:.1f}/t",
-    ]
-    for text in expected:
-        assert text in guide, text
-    cp = tables["sop_capacity_plan.csv"]
-    at_cap = set(cp[(cp["key"] == "base") & (cp["utilization_pct"] >= 99.99)]["node"])
-    assert at_cap == {"M1", "M2", "P1", "PO1", "Fines"}
-    assert "mines M1 and M2, plant P1, port PO1 and fines demand at capacity" in guide

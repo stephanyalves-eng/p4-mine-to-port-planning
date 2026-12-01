@@ -1,0 +1,2 @@
+beta,beta_low,beta_high,eta_h,mtbf_h,mttr_h,availability,pm_interval_h,pm_cost_per_h,rtf_cost_per_h,pm_saving_pct,pm_availability,value_per_point_usd_m_month
+1.8181,1.7166,1.9256,249.974,222.194,24.041,0.90237,134.247,104.9676,135.0169,22.256,0.90634,13.1977

@@ -1,0 +1,100 @@
+# P4 Mine-to-port: report page and visual specification. Source of the generated report pages.
+#
+# build_pages.py turns this file into the PBIR pages in pbip/P4MineToPort.Report; the Home page
+# comes from build_chrome.py. Layout is checked statically (bounds, overlaps, fields exist, alt
+# text) by tests/test_powerbi.py.
+#
+# Canvas 1280 x 720 (16:9), 20 px margins (SDL standard layout, see LAYOUT_STANDARD.md):
+#   title band y 0-56 | navigation y 58-88 | slicers y 100-158 | KPI row y 164-242
+#   primary y 252-456 | secondary y 468-684 | footer y 692-716
+# Units live in the titles: the measures carry plain number formats.
+canvas: {width: 1280, height: 720}
+footer_text: "Fictional mine-to-port network scaled to Vale's public production and guidance; iron ore price from the World Bank Pink Sheet; fictional truck fleet. Definitions: see the Methodology page."
+
+pages:
+  - id: plan
+    title: S&OP Plan
+    question: In the selected scenario, what does the plan ship, what binds and what is it worth?
+    decisions: [Approve the monthly allocation plan, Pick the constraint to relieve first]
+    visuals:
+      - {id: title, type: textbox, text: S&OP Plan, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line with the data sources}
+      - {id: f_scenario, type: slicer, title: Scenario, columns: ["Scenario[Scenario]"], mode: dropdown, pos: [20, 100, 240, 58], alt: Scenario slicer}
+      - {id: a_scenario, type: card, title: Selected scenario, measures: [Selected Scenario], pos: [272, 100, 988, 58], alt: Name of the scenario shown on this page}
+      - {id: k_margin, type: card, title: Margin (US$ M per month), measures: [Margin], pos: [20, 164, 238, 78], alt: Monthly margin of the plan in millions of US dollars}
+      - {id: k_shipped, type: card, title: Shipped (Mt per month), measures: [Shipped], pos: [270, 164, 238, 78], alt: Tonnes shipped per month}
+      - {id: k_change, type: card, title: Margin vs base (%), measures: [Margin Change], pos: [520, 164, 238, 78], alt: Margin change against the base month in percent}
+      - {id: k_bottleneck, type: card, title: Bottleneck, measures: [Bottleneck], pos: [770, 164, 238, 78], alt: Capacity constraint with the highest shadow price}
+      - {id: k_shadow, type: card, title: Shadow price (US$/t), measures: [Bottleneck Shadow], pos: [1020, 164, 238, 78], alt: Margin gained per extra tonne of the bottleneck}
+      - {id: p_util, type: clusteredBarChart, title: Utilization of capacity and demand by node, columns: ["Plan[Node]"], measures: [Utilization], order_by: Utilization, tooltip_measures: [Planned, Capacity, Headroom], pos: [20, 252, 620, 204], alt: Bar chart of plan over capacity for every mine, plant, the railway, ports and product demand}
+      - {id: p_shadow, type: clusteredBarChart, title: Shadow prices of binding constraints (US$/t), columns: ["Shadow[Constraint]"], measures: [Shadow Price], order_by: Shadow Price, pos: [652, 252, 608, 204], alt: Bar chart of the margin per extra tonne of each binding constraint}
+      - {id: s_table, type: tableEx, title: Plan against capacity (Mt per month), columns: ["Plan[Group]", "Plan[Node]"], measures: [Capacity, Planned, Headroom, Utilization], pos: [20, 468, 820, 216], alt: Table of capacity, plan, headroom and utilization for every node}
+      - {id: s_headroom, type: clusteredBarChart, title: Spare capacity by node (Mt per month), columns: ["Plan[Node]"], measures: [Headroom], order_by: Headroom, pos: [852, 468, 408, 216], alt: Bar chart of spare capacity by node}
+      - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
+
+  - id: scenarios
+    title: Scenarios
+    question: How do rain, a rail outage, a price drop, port expansion, the forecast and the fleet policy change the plan?
+    decisions: [Rank where to invest, Prepare the contingency for a rail outage]
+    visuals:
+      - {id: title, type: textbox, text: Scenarios, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: q_text, type: textbox, text: "Six changes to the base month, side by side: which ones hurt, and which investment pays?", pos: [20, 100, 1240, 58]}
+      - {id: k_base, type: card, title: Base margin (US$ M), measures: [Base Margin], pos: [20, 164, 238, 78], alt: Margin of the base month in millions of US dollars}
+      - {id: k_rain, type: card, title: Q1 rain (% margin), measures: [Rain Change], pos: [270, 164, 238, 78], alt: Margin change in a first-quarter rain month}
+      - {id: k_outage, type: card, title: Rail outage (% margin), measures: [Outage Change], pos: [520, 164, 238, 78], alt: Margin change with the railway down 10 days}
+      - {id: k_price, type: card, title: Price drop 20% (% margin), measures: [Price Drop Change], pos: [770, 164, 238, 78], alt: Margin change with a 20 percent lower price}
+      - {id: k_port, type: card, title: Port PO1 +30 Mt (US$ M), measures: [Port Expansion Gain], pos: [1020, 164, 238, 78], alt: Margin gained by expanding port PO1 by 30 million tonnes a year}
+      - {id: p_margin, type: clusteredBarChart, title: Margin by scenario (US$ M per month), columns: ["Scenario[Scenario]"], measures: [Margin US$ M], order_by: Margin US$ M, tooltip_measures: [Change %, Main Bottleneck], pos: [20, 252, 620, 204], alt: Bar chart of the monthly margin in each scenario}
+      - {id: p_shipped, type: clusteredBarChart, title: Shipped by scenario (Mt per month), columns: ["Scenario[Scenario]"], measures: [Shipped Mt], order_by: Shipped Mt, pos: [652, 252, 608, 204], alt: Bar chart of the tonnes shipped per month in each scenario}
+      - {id: s_table, type: tableEx, title: Scenario results, columns: ["Scenario[Scenario]"], measures: [Shipped Mt, Margin US$ M, Change %, Main Bottleneck], pos: [20, 468, 820, 216], alt: Table of shipments, margin, change, bottleneck and its shadow price for each scenario}
+      - {id: s_m1, type: clusteredBarChart, title: Mine M1 shadow price by scenario (US$/t), columns: ["Scenario[Scenario]"], measures: [M1 Shadow], order_by: M1 Shadow, pos: [852, 468, 408, 216], alt: Bar chart of the shadow price of high-grade mine M1 in each scenario}
+      - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
+
+  - id: production
+    title: Production & Forecast
+    question: What production level and seasonality does the network carry, and what does the forecast say?
+    decisions: [Plan the first-quarter rain season]
+    visuals:
+      - {id: title, type: textbox, text: Production & Forecast, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: q_text, type: textbox, text: "Vale's quarterly production sets the network scale (340 Mt a year) and the first-quarter rain factor.", pos: [20, 100, 1240, 58]}
+      - {id: k_2024, type: card, title: Vale production 2024 (Mt), measures: [Production 2024 Mt], pos: [20, 164, 238, 78], alt: Vale iron ore production in 2024}
+      - {id: k_2025, type: card, title: Vale production 2025 (Mt), measures: [Production 2025 Mt], pos: [270, 164, 238, 78], alt: Vale iron ore production in 2025}
+      - {id: k_9m26, type: card, title: Jan-Sep 2026 (Mt), measures: [Production 9M26 Mt], pos: [520, 164, 238, 78], alt: Vale iron ore production from January to September 2026}
+      - {id: k_q1, type: card, title: Q1 seasonal factor, measures: [Q1 Seasonal Factor], pos: [770, 164, 238, 78], alt: First quarter over the average quarter of the year}
+      - {id: k_fc, type: card, title: ETS forecast 1Q27 (Mt), measures: [Forecast 1Q27 Mt], pos: [1020, 164, 238, 78], alt: Exponential smoothing forecast for the first quarter of 2027}
+      - {id: p_series, type: lineChart, title: Vale quarterly iron ore production and ETS forecast (Mt), columns: ["Production[Quarter Start]", "Production[Series]"], measures: [Production Mt], tooltip_measures: [Lower 80%, Upper 80%], zero_baseline: false, pos: [20, 252, 1240, 204], alt: Line chart of quarterly production from 4Q23 to 3Q26 and the forecast to 3Q27}
+      - {id: s_table, type: tableEx, title: Quarterly production and forecast interval (Mt), columns: ["Production[Quarter]", "Production[Series]"], measures: [Production Mt, Lower 80%, Upper 80%], pos: [20, 468, 1240, 216], alt: Table of quarterly production and the 80 percent forecast interval}
+      - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
+
+  - id: fleet
+    title: Fleet Reliability
+    question: How reliable is the truck fleet, when should components be replaced, and what is availability worth?
+    decisions: [Set the preventive replacement interval, Rank fleet availability against other investments]
+    visuals:
+      - {id: title, type: textbox, text: Fleet Reliability, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: q_text, type: textbox, text: "Truck failures fitted with a Weibull model; the preventive policy and availability feed the LP.", pos: [20, 100, 1240, 58]}
+      - {id: k_beta, type: card, title: Weibull shape (beta), measures: [Weibull Beta], pos: [20, 164, 238, 78], alt: Fitted Weibull shape parameter; above one means wear-out}
+      - {id: k_mtbf, type: card, title: MTBF (operating hours), measures: [MTBF], pos: [270, 164, 238, 78], alt: Mean time between failures in operating hours}
+      - {id: k_avail, type: card, title: Availability today, measures: [Fleet Availability Today], pos: [520, 164, 238, 78], alt: Inherent fleet availability when running to failure}
+      - {id: k_pm, type: card, title: Optimal replacement age (h), measures: [PM Interval], pos: [770, 164, 238, 78], alt: Optimal preventive replacement age in operating hours}
+      - {id: k_value, type: card, title: +1 pt availability (US$ M), measures: [Value per Availability Point], pos: [1020, 164, 238, 78], alt: Margin gained per extra point of fleet availability}
+      - {id: p_curve, type: lineChart, title: LP margin against fleet availability (US$ M per month), columns: ["FleetCurve[Fleet Availability]"], measures: [Curve Margin], tooltip_measures: [Curve Shipped], zero_baseline: false, pos: [20, 252, 620, 204], alt: Line chart of the monthly margin as fleet availability rises from 0.85 to 0.95}
+      - {id: p_interval, type: clusteredBarChart, title: Optimal replacement age by cost ratio (h), columns: ["AgeSensitivity[Cost Ratio]"], measures: [Interval h], tooltip_measures: [Saving %], pos: [652, 252, 608, 204], alt: Bar chart of the optimal preventive replacement age for corrective over preventive cost ratios of 2 to 10}
+      - {id: s_table, type: tableEx, title: Preventive policy by cost ratio, columns: ["AgeSensitivity[Cost Ratio]"], measures: [Interval h, Saving %], pos: [20, 468, 620, 216], alt: Table of the optimal replacement age and the saving against running to failure for each cost ratio}
+      - {id: s_note, type: textbox, heading: Reading the fleet, text: "Weibull shape above 1: the failure rate rises with age, so replacing early can pay.\nAt a cost ratio of 5 the optimum is every 134 operating hours, 22% cheaper per hour than running to failure.\nEach point of fleet availability adds mine capacity until about 0.92, where the railway fills.", pos: [652, 468, 608, 216]}
+      - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
+
+  - id: methodology
+    title: Methodology
+    question: How are the network, the LP, the scenarios and the fleet analysis built, and what are the limits?
+    decisions: []
+    visuals:
+      - {id: title, type: textbox, text: Methodology, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: m_data, type: textbox, heading: Data and network, text: "Scale: Vale's quarterly iron ore production 4Q23-3Q26, transcribed from its public reports with page references, and the 2026 guidance of 335-345 Mt. The fictional network (3 mines, 2 plants, a railway, 2 ports) is sized to the 340 Mt midpoint.\nPrice: World Bank Pink Sheet iron ore 62% Fe CFR China, 12-month average, minus an assumed US$ 20/t ocean freight; pellet feed carries an assumed US$ 12/t premium.\nGrades, costs, capacities and the truck fleet are illustrative assumptions.", pos: [20, 100, 610, 316]}
+      - {id: m_model, type: textbox, heading: Model and definitions, text: "LP: maximize monthly margin subject to mine, plant, rail and port capacity, flow balance, demand limits and a linear Fe blend per product (README, Method). Solved in PuLP and matched in Excel Solver.\nShadow price: margin gained per extra tonne of a constraint in the month; zero when the constraint has slack.\nScenarios change one input of the base month. Fleet availability scales mine capacity relative to today's fleet.\nForecast: ETS on 12 quarters, used as a scenario, not a reliable forecast.", pos: [650, 100, 610, 316]}
+      - {id: m_limits, type: textbox, heading: Limitations, text: "One average month, no inventory and no multi-period dynamics; the blend applies to each product's total shipment.\nThe network and the fleet are fictional: the results show how the method ranks constraints, not Vale's real economics.\nWith 12 quarterly points the forecast interval understates the real uncertainty.\nCosts of preventive and corrective maintenance are illustrative; only their ratio moves the optimal interval.", pos: [20, 424, 1240, 260]}
+      - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
