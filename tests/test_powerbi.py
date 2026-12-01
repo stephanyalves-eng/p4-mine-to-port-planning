@@ -149,3 +149,32 @@ def test_pbip_build_is_complete_and_deterministic(tmp_path):
     prefix = "P4MineToPort.Report/definition/pages/"
     pages = {n.split("/")[3] for n in names if n.startswith(prefix)}
     assert {"home", *(p["id"] for p in PAGES["pages"])} <= pages
+
+
+VISUAL_KEYS = {
+    "id",
+    "type",
+    "title",
+    "text",
+    "heading",
+    "columns",
+    "measures",
+    "tooltip_measures",
+    "tooltip_columns",
+    "order_by",
+    "top_n",
+    "pos",
+    "alt",
+    "mode",
+    "zero_baseline",
+    "visual_filter",
+    "title_measure",
+}
+
+
+def test_page_spec_has_only_known_keys():
+    # An unquoted comma inside a flow-style YAML value starts a new key and truncates the text
+    # (found on screen: "Holdout error, ETS" became "Holdout error").
+    for page in PAGES["pages"]:
+        for v in page["visuals"]:
+            assert set(v) <= VISUAL_KEYS, (page["id"], v["id"], set(v) - VISUAL_KEYS)

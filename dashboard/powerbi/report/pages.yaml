@@ -26,10 +26,9 @@ pages:
       - {id: k_change, type: card, title: Margin vs base (%), measures: [Margin Change], pos: [520, 164, 238, 78], alt: Margin change against the base month in percent}
       - {id: k_bottleneck, type: card, title: Bottleneck, measures: [Bottleneck], pos: [770, 164, 238, 78], alt: Capacity constraint with the highest shadow price}
       - {id: k_shadow, type: card, title: Shadow price (US$/t), measures: [Bottleneck Shadow], pos: [1020, 164, 238, 78], alt: Margin gained per extra tonne of the bottleneck}
-      - {id: p_util, type: clusteredBarChart, title: Utilization of capacity and demand by node, columns: ["Plan[Node]"], measures: [Utilization], order_by: Utilization, tooltip_measures: [Planned, Capacity, Headroom], pos: [20, 252, 620, 204], alt: Bar chart of plan over capacity for every mine, plant, the railway, ports and product demand}
-      - {id: p_shadow, type: clusteredBarChart, title: Shadow prices of binding constraints (US$/t), columns: ["Shadow[Constraint]"], measures: [Shadow Price], order_by: Shadow Price, pos: [652, 252, 608, 204], alt: Bar chart of the margin per extra tonne of each binding constraint}
-      - {id: s_table, type: tableEx, title: Plan against capacity (Mt per month), columns: ["Plan[Group]", "Plan[Node]"], measures: [Capacity, Planned, Headroom, Utilization], pos: [20, 468, 820, 216], alt: Table of capacity, plan, headroom and utilization for every node}
-      - {id: s_headroom, type: clusteredBarChart, title: Spare capacity by node (Mt per month), columns: ["Plan[Node]"], measures: [Headroom], order_by: Headroom, pos: [852, 468, 408, 216], alt: Bar chart of spare capacity by node}
+      - {id: p_shadow, type: clusteredBarChart, title: Shadow prices of binding constraints (US$/t), columns: ["Shadow[Constraint]"], measures: [Shadow Price], order_by: Shadow Price, pos: [20, 252, 620, 204], alt: Bar chart of the margin per extra tonne of each binding constraint}
+      - {id: p_spare, type: clusteredBarChart, title: Spare capacity where the plan leaves room (Mt per month), columns: ["Plan[Node]"], measures: [Spare Capacity], order_by: Spare Capacity, tooltip_measures: [Planned, Capacity], pos: [652, 252, 608, 204], alt: Bar chart of spare capacity for the nodes that are not full}
+      - {id: s_util, type: stackedColumnChart, title: Utilization of capacity and demand by node, columns: ["Plan[Node]"], measures: [Utilization], order_by: Utilization, tooltip_measures: [Planned, Capacity, Headroom], pos: [20, 468, 1240, 216], alt: "Column chart of plan over capacity for every mine, plant, the railway, ports and product demand"}
       - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
 
   - id: scenarios
@@ -47,8 +46,8 @@ pages:
       - {id: k_port, type: card, title: Port PO1 +30 Mt (US$ M), measures: [Port Expansion Gain], pos: [1020, 164, 238, 78], alt: Margin gained by expanding port PO1 by 30 million tonnes a year}
       - {id: p_margin, type: clusteredBarChart, title: Margin by scenario (US$ M per month), columns: ["Scenario[Scenario]"], measures: [Margin US$ M], order_by: Margin US$ M, tooltip_measures: [Change %, Main Bottleneck], pos: [20, 252, 620, 204], alt: Bar chart of the monthly margin in each scenario}
       - {id: p_shipped, type: clusteredBarChart, title: Shipped by scenario (Mt per month), columns: ["Scenario[Scenario]"], measures: [Shipped Mt], order_by: Shipped Mt, pos: [652, 252, 608, 204], alt: Bar chart of the tonnes shipped per month in each scenario}
-      - {id: s_table, type: tableEx, title: Scenario results, columns: ["Scenario[Scenario]"], measures: [Shipped Mt, Margin US$ M, Change %, Main Bottleneck], pos: [20, 468, 820, 216], alt: Table of shipments, margin, change, bottleneck and its shadow price for each scenario}
-      - {id: s_m1, type: clusteredBarChart, title: Mine M1 shadow price by scenario (US$/t), columns: ["Scenario[Scenario]"], measures: [M1 Shadow], order_by: M1 Shadow, pos: [852, 468, 408, 216], alt: Bar chart of the shadow price of high-grade mine M1 in each scenario}
+      - {id: s_table, type: tableEx, title: Scenario results, columns: ["Scenario[Scenario]"], measures: [Shipped Mt, Margin US$ M, Change %, Main Bottleneck], pos: [20, 468, 620, 216], alt: "Table of shipments, margin, change and bottleneck for each scenario"}
+      - {id: s_m1, type: clusteredBarChart, title: Mine M1 shadow price by scenario (US$/t), columns: ["Scenario[Scenario]"], measures: [M1 Shadow], order_by: M1 Shadow, pos: [652, 468, 608, 216], alt: Bar chart of the shadow price of high-grade mine M1 in each scenario}
       - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
 
   - id: production
@@ -65,7 +64,11 @@ pages:
       - {id: k_q1, type: card, title: Q1 seasonal factor, measures: [Q1 Seasonal Factor], pos: [770, 164, 238, 78], alt: First quarter over the average quarter of the year}
       - {id: k_fc, type: card, title: ETS forecast 1Q27 (Mt), measures: [Forecast 1Q27 Mt], pos: [1020, 164, 238, 78], alt: Exponential smoothing forecast for the first quarter of 2027}
       - {id: p_series, type: lineChart, title: Vale quarterly iron ore production and ETS forecast (Mt), columns: ["Production[Quarter Start]", "Production[Series]"], measures: [Production Mt], tooltip_measures: [Lower 80%, Upper 80%], zero_baseline: false, pos: [20, 252, 1240, 204], alt: Line chart of quarterly production from 4Q23 to 3Q26 and the forecast to 3Q27}
-      - {id: s_table, type: tableEx, title: Quarterly production and forecast interval (Mt), columns: ["Production[Quarter]", "Production[Series]"], measures: [Production Mt, Lower 80%, Upper 80%], pos: [20, 468, 1240, 216], alt: Table of quarterly production and the 80 percent forecast interval}
+      - {id: s_table, type: tableEx, title: ETS forecast with 80% interval (Mt), columns: ["Production[Quarter]"], measures: [Forecast Production, Lower 80%, Upper 80%], pos: [20, 468, 620, 216], alt: Table of the four forecast quarters with the lower and upper 80 percent bounds}
+      - {id: c_mape_ets, type: card, title: "Holdout error, ETS (MAPE %)", measures: [ETS MAPE Pct], pos: [652, 468, 298, 102], alt: Mean absolute percentage error of the ETS model on the 4-quarter holdout}
+      - {id: c_mape_naive, type: card, title: "Holdout error, seasonal naive (MAPE %)", measures: [Naive MAPE Pct], pos: [962, 468, 298, 102], alt: Mean absolute percentage error of the seasonal naive benchmark on the holdout}
+      - {id: c_q1_2024, type: card, title: Q1 factor 2024, measures: [Q1 Factor 2024], pos: [652, 582, 298, 102], alt: First quarter of 2024 over the average quarter of 2024}
+      - {id: c_q1_2025, type: card, title: Q1 factor 2025, measures: [Q1 Factor 2025], pos: [962, 582, 298, 102], alt: First quarter of 2025 over the average quarter of 2025}
       - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
 
   - id: fleet
@@ -83,8 +86,11 @@ pages:
       - {id: k_value, type: card, title: +1 pt availability (US$ M), measures: [Value per Availability Point], pos: [1020, 164, 238, 78], alt: Margin gained per extra point of fleet availability}
       - {id: p_curve, type: lineChart, title: LP margin against fleet availability (US$ M per month), columns: ["FleetCurve[Fleet Availability]"], measures: [Curve Margin], tooltip_measures: [Curve Shipped], zero_baseline: false, pos: [20, 252, 620, 204], alt: Line chart of the monthly margin as fleet availability rises from 0.85 to 0.95}
       - {id: p_interval, type: clusteredBarChart, title: Optimal replacement age by cost ratio (h), columns: ["AgeSensitivity[Cost Ratio]"], measures: [Interval h], tooltip_measures: [Saving %], pos: [652, 252, 608, 204], alt: Bar chart of the optimal preventive replacement age for corrective over preventive cost ratios of 2 to 10}
-      - {id: s_table, type: tableEx, title: Preventive policy by cost ratio, columns: ["AgeSensitivity[Cost Ratio]"], measures: [Interval h, Saving %], pos: [20, 468, 620, 216], alt: Table of the optimal replacement age and the saving against running to failure for each cost ratio}
       - {id: s_note, type: textbox, heading: Reading the fleet, text: "Weibull shape above 1: the failure rate rises with age, so replacing early can pay.\nAt a cost ratio of 5 the optimum is every 134 operating hours, 22% cheaper per hour than running to failure.\nEach point of fleet availability adds mine capacity until about 0.92, where the railway fills.", pos: [652, 468, 608, 216]}
+      - {id: c_beta_ci, type: card, title: "Weibull shape, 95% interval", measures: [Weibull Beta CI], pos: [20, 468, 298, 102], alt: 95 percent confidence interval of the Weibull shape}
+      - {id: c_mttr, type: card, title: MTTR (hours), measures: [MTTR], pos: [330, 468, 310, 102], alt: Mean time to repair in hours}
+      - {id: c_pm_cost, type: card, title: "Cost per hour, preventive (US$)", measures: [PM Cost per Hour], pos: [20, 582, 298, 102], alt: Maintenance cost per operating hour with replacement every 134 hours}
+      - {id: c_rtf_cost, type: card, title: "Cost per hour, run to failure (US$)", measures: [RTF Cost per Hour], pos: [330, 582, 310, 102], alt: Maintenance cost per operating hour when running to failure}
       - {id: footer, type: textbox, text: footer, pos: [20, 690, 1240, 28]}
 
   - id: methodology

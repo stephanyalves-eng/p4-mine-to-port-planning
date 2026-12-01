@@ -19,6 +19,11 @@ This is the SDL standard checklist (`reference/DESIGN_QA_CHECKLIST.md`), run on 
 - [x] Bar charts carry direct data labels; the forecast and fleet-curve line charts do not start at zero, because the change is the point of those charts.
 - [x] Fonts are IBM Plex Sans in the visuals and Newsreader in the titles. There are no emoji.
 - [x] Nothing is clipped or overlapping at 1280 x 720 after the on-screen fixes (shorter KPI titles, compact selected-scenario card, shorter status line and fleet note). The tests check bounds and overlaps.
+- [x] No visual shows a run of zero bars or a mostly empty table. Second on-screen pass:
+  - S&OP Plan: the plan table (10 rows behind a scroll bar) became a full-width utilization column chart; spare capacity hides nodes with none, so the chart no longer shows zero bars.
+  - Production: the 16-row table, empty in its interval columns for actual quarters, now shows only the 4 forecast quarters; the holdout errors and the Q1 factors by year sit in cards beside it.
+  - Fleet: the cost-ratio table repeated the bar chart; cards now show the beta interval, MTTR and the cost per hour with and without preventive replacement.
+- [x] Titles and alt texts are complete: unquoted commas in the page spec had cut "Holdout error, ETS" to "Holdout error"; they are quoted now and a test rejects unknown keys in the spec.
 - [x] The KPI row is aligned on the four analysis pages.
 - [ ] Contrast was not recomputed; the theme is the P1 theme with the same tokens.
 

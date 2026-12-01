@@ -454,7 +454,8 @@ def visual_json(
         value["showAxisTitle"] = _lit(False)
         if len(v["columns"]) > 1:
             objects["legend"] = [{"properties": {"showTitle": _lit(False)}}]
-        if kind == "clusteredBarChart":
+        if kind in ("clusteredBarChart", "stackedColumnChart"):
+            # direct data labels instead of a value axis (P4: column charts too)
             value["show"] = _lit(False)
             objects["labels"] = [{"properties": {"show": _lit(True), "fontSize": _lit(9)}}]
     visual: dict = {

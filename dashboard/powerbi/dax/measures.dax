@@ -185,7 +185,7 @@ MAX ( FleetKPI[Beta] )
 
 // MEASURE | name: Weibull Beta CI | folder: Fleet | format: @
 Weibull Beta CI =
-"95% CI " & FORMAT ( MAX ( FleetKPI[Beta Low] ), "0.00" ) & "-"
+FORMAT ( MAX ( FleetKPI[Beta Low] ), "0.00" ) & " to "
     & FORMAT ( MAX ( FleetKPI[Beta High] ), "0.00" )
 
 // MEASURE | name: MTBF | folder: Fleet | format: #,0.0
@@ -223,3 +223,41 @@ SUM ( AgeSensitivity[Interval h] )
 // MEASURE | name: Saving % | folder: Fleet | format: 0.0
 Saving % =
 SUM ( AgeSensitivity[Saving Pct] )
+
+// MEASURE | name: Spare Capacity | folder: Plan | format: #,0.00
+Spare Capacity =
+VAR h = [Headroom]
+RETURN
+    IF ( h > 0.005, h )
+
+// MEASURE | name: ETS MAPE Pct | folder: Production | format: 0.0
+ETS MAPE Pct =
+MAX ( ProductionKPI[ETS MAPE] )
+
+// MEASURE | name: Naive MAPE Pct | folder: Production | format: 0.0
+Naive MAPE Pct =
+MAX ( ProductionKPI[Naive MAPE] )
+
+// MEASURE | name: Q1 Factor 2024 | folder: Production | format: 0.000
+Q1 Factor 2024 =
+MAX ( ProductionKPI[Q1 Factor 2024] )
+
+// MEASURE | name: Q1 Factor 2025 | folder: Production | format: 0.000
+Q1 Factor 2025 =
+MAX ( ProductionKPI[Q1 Factor 2025] )
+
+// MEASURE | name: MTTR | folder: Fleet | format: #,0.0
+MTTR =
+MAX ( FleetKPI[MTTR h] )
+
+// MEASURE | name: PM Cost per Hour | folder: Fleet | format: #,0.0
+PM Cost per Hour =
+MAX ( FleetKPI[PM Cost per h] )
+
+// MEASURE | name: RTF Cost per Hour | folder: Fleet | format: #,0.0
+RTF Cost per Hour =
+MAX ( FleetKPI[RTF Cost per h] )
+
+// MEASURE | name: PM Availability | folder: Fleet | format: 0.000
+PM Availability =
+MAX ( FleetKPI[PM Availability] )
