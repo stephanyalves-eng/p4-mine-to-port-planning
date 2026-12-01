@@ -1,6 +1,6 @@
 # Power BI dashboard
 
-**Published report:** _link added after publishing_
+**[Open the dashboard in Power BI](https://app.powerbi.com/view?r=eyJrIjoiZjkyMDUyZmUtMjg4MS00YzQ2LWEyMzktMTQ0MzUwM2VlOTZmIiwidCI6ImQ2OTBkMjc5LTMyY2YtNDFhMi04NGI5LTVjYWNmNWQxZTNkOSJ9)**
 
 The report has six pages: Home, S&OP Plan, Scenarios, Production & Forecast, Fleet Reliability and Methodology. It follows the SDL standard layout (`LAYOUT_STANDARD.md`) and the Stephany Alves Design System (`tokens.json`), copied from the P1 report and changed only in content. It runs on public Vale and World Bank data and on a fictional network and truck fleet.
 
@@ -13,7 +13,7 @@ The report has six pages: Home, S&OP Plan, Scenarios, Production & Forecast, Fle
 
 ## How it is built
 
-The Power BI file is not distributed: the published link is the way to see it. This folder holds the sources it is generated from, and nothing in the report is edited by hand.
+The Power BI file is not distributed: the link above is the way to see it. The published report holds the data as of its last publish. This folder holds the sources it is generated from, and nothing in the report is edited by hand.
 
 | Part | Source | Generator |
 |---|---|---|

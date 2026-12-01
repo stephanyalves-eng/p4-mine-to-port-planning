@@ -141,7 +141,7 @@ Around today's level, each extra point of fleet availability is worth US$ 13.2 m
 
 ### S&OP dashboard
 
-A six-page Power BI report puts the results in front of an S&OP meeting: the monthly plan for any scenario (what ships, what binds and what each constraint is worth), the scenarios side by side, Vale's production with the forecast, and the fleet reliability analysis. It is generated from specs in [`dashboard/powerbi`](dashboard/powerbi), in the same layout as the P1 report, and every measure was checked against the Python outputs in Power BI Desktop. Published report: _link added after publishing_.
+A six-page Power BI report puts the results in front of an S&OP meeting: the monthly plan for any scenario (what ships, what binds and what each constraint is worth), the scenarios side by side, Vale's production with the forecast, and the fleet reliability analysis. It is generated from specs in [`dashboard/powerbi`](dashboard/powerbi), in the same layout as the P1 report, and every measure was checked against the Python outputs in Power BI Desktop. [Open the published report in Power BI](https://app.powerbi.com/view?r=eyJrIjoiZjkyMDUyZmUtMjg4MS00YzQ2LWEyMzktMTQ0MzUwM2VlOTZmIiwidCI6ImQ2OTBkMjc5LTMyY2YtNDFhMi04NGI5LTVjYWNmNWQxZTNkOSJ9).
 
 ![S&OP dashboard: plan page](dashboard/powerbi/screenshots/02_plan.jpg)
 
