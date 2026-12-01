@@ -30,6 +30,7 @@ TYPES = {
     "card": ("card", "Values", "Values"),
     "lineChart": ("lineChart", "Category", "Y"),
     "stackedColumnChart": ("columnChart", "Category", "Y"),
+    "clusteredColumnChart": ("clusteredColumnChart", "Category", "Y"),
     "clusteredBarChart": ("clusteredBarChart", "Category", "Y"),
     "scatterChart": ("scatterChart", "Category", "X/Y"),
     "tableEx": ("tableEx", "Values", "Values"),
@@ -123,6 +124,12 @@ def _query(v: dict, kind: str) -> dict:
     if v.get("order_by"):
         q["sortDefinition"] = {
             "sort": [{"field": _measure(v["order_by"]), "direction": "Descending"}],
+            "isDefaultSort": True,
+        }
+    elif v.get("sort_column"):  # P4: keep a time axis in order (e.g. forecast quarters)
+        t, c = _split(v["sort_column"])
+        q["sortDefinition"] = {
+            "sort": [{"field": _col(t, c), "direction": "Ascending"}],
             "isDefaultSort": True,
         }
     return q
@@ -435,7 +442,7 @@ def visual_json(
                 }
             }
         ]
-    if kind in ("lineChart", "stackedColumnChart", "clusteredBarChart"):
+    if kind in ("lineChart", "stackedColumnChart", "clusteredColumnChart", "clusteredBarChart"):
         # the chart title names the measure and the category, so axis and legend titles only
         # take space (checked in Desktop: they truncated labels and forced scroll bars)
         cat = {"showAxisTitle": _lit(False)}
@@ -454,7 +461,7 @@ def visual_json(
         value["showAxisTitle"] = _lit(False)
         if len(v["columns"]) > 1:
             objects["legend"] = [{"properties": {"showTitle": _lit(False)}}]
-        if kind in ("clusteredBarChart", "stackedColumnChart"):
+        if kind in ("clusteredBarChart", "stackedColumnChart", "clusteredColumnChart"):
             # direct data labels instead of a value axis (P4: column charts too)
             value["show"] = _lit(False)
             objects["labels"] = [{"properties": {"show": _lit(True), "fontSize": _lit(9)}}]

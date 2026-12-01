@@ -21,7 +21,7 @@ This is the SDL standard checklist (`reference/DESIGN_QA_CHECKLIST.md`), run on 
 - [x] Nothing is clipped or overlapping at 1280 x 720 after the on-screen fixes (shorter KPI titles, compact selected-scenario card, shorter status line and fleet note). The tests check bounds and overlaps.
 - [x] No visual shows a run of zero bars or a mostly empty table. Second on-screen pass:
   - S&OP Plan: the plan table (10 rows behind a scroll bar) became a full-width utilization column chart; spare capacity hides nodes with none, so the chart no longer shows zero bars.
-  - Production: the 16-row table, empty in its interval columns for actual quarters, now shows only the 4 forecast quarters; the holdout errors and the Q1 factors by year sit in cards beside it.
+  - Production: the 16-row table, empty in its interval columns for actual quarters, became a clustered column chart of the 4 forecast quarters (lower bound, forecast, upper bound), in quarter order; the holdout errors and the Q1 factors by year sit in cards beside it. A stacked column chart was tried first and dropped: it adds the bounds to the forecast.
   - Fleet: the cost-ratio table repeated the bar chart; cards now show the beta interval, MTTR and the cost per hour with and without preventive replacement.
 - [x] Titles and alt texts are complete: unquoted commas in the page spec had cut "Holdout error, ETS" to "Holdout error"; they are quoted now and a test rejects unknown keys in the spec.
 - [x] The KPI row is aligned on the four analysis pages.

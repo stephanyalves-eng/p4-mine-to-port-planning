@@ -154,6 +154,7 @@ def test_pbip_build_is_complete_and_deterministic(tmp_path):
 VISUAL_KEYS = {
     "id",
     "type",
+    "sort_column",
     "title",
     "text",
     "heading",
