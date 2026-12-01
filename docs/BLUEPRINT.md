@@ -80,28 +80,39 @@ flowchart LR
 | Weibull | #9 | Fit β and η with censoring; interpret β (below 1 infant mortality, above 1 wear-out); MTBF and availability | Weibull plot and table |
 | Preventive policy | #10 | Age-replacement model: interval that minimizes cost per hour | Optimal interval |
 | Integration | #11 | Fleet availability becomes a mine capacity constraint in the LP | Updated LP results |
-| S&OP | #12, #13 | Tableau Public dashboard: demand × capacity × plan; 5-slide monthly S&OP deck with the decision asked of leadership; case study | v1.0 release |
+| S&OP | #12, #13 | Power BI dashboard (same layout as the P1 report): plan × capacity × demand by scenario, scenarios, forecast, fleet; investment ranking; 5-slide monthly S&OP deck with the decision asked of leadership; case study | v1.0 release |
 
 ## 7. Repository layout
 
 ```
 data/
   vale_quarterly.csv           # transcribed, with source pages
-  network.yaml                 # capacities, grades, costs, demand
+  vale_guidance.csv            # annual guidance
+  network.yaml                 # capacities, grades, costs, demand, prices
+  scenarios.yaml               # the five scenarios
+  maintenance_costs.yaml       # illustrative preventive and corrective costs
+  fleet_failures.csv           # generated failure records with censoring
+  fleet_truth.json             # true generator settings
 src/
-  data/download_pinksheet.py
+  data/download_vale.py, download_pinksheet.py
   generate/fleet.py            # failure data with censoring, fixed seed
+  calibration.py, network.py   # Vale series and Q1 factor; network loading and checks
   lp_model.py                  # PuLP formulation, shadow prices
-  scenarios.py
+  excel_solver.py              # workbook that rebuilds the LP for Excel Solver
+  scenarios.py, investment.py  # scenarios; capacity steps valued by the LP
   forecast.py                  # ETS
-  reliability.py               # Weibull fit, MTBF, age replacement
-notebooks/
-  01_calibration.ipynb
-  02_lp_and_scenarios.ipynb
-  03_fleet_reliability.ipynb
-reports/sop_deck.pdf
-dashboard/                     # link to Tableau Public
-tests/                         # LP small instance, Weibull truth recovery
+  reliability.py               # Weibull fit with censoring, MTBF, availability
+  age_replacement.py           # optimal preventive interval
+  fleet_lp.py                  # fleet availability as mine capacity
+  dashboard_extract.py         # CSVs for the Power BI model
+  deck.py                      # five-slide S&OP deck
+dashboard/
+  data/                        # extract loaded by the Power BI model
+  powerbi/                     # specs and generators of the report, screenshots, validation log
+reports/
+  tables/, figures/, excel/    # generated results the README is checked against
+  sop_deck.pdf
+tests/                         # known-answer tests, Weibull truth recovery, README drift
 ```
 
 ## 8. Validation and tests
@@ -135,4 +146,4 @@ tests/                         # LP small instance, Weibull truth recovery
 
 ## 12. Division of work with AI
 
-Claude writes the PuLP formulation from my mathematical specification. I write the equations in the README before asking for code: if I cannot write a constraint, I have not understood the problem yet.
+Claude wrote the PuLP model, the tests, the Power BI generators and the deck, and drafted the README, from my description of the problem and my decisions. The LP equations in the README were written by Claude at my request. My usual rule is to write them myself first, because if I cannot write a constraint I have not understood the problem yet; I did not follow it here, and the README says so. The judgment calls (network, costs, scenarios, forecast model, fleet settings, recommendation) are mine and live in the YAML files.
