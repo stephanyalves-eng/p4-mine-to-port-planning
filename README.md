@@ -2,6 +2,12 @@
 
 A linear program that plans a fictional iron ore chain at Vale's public scale, ranks the constraints by shadow price and feeds truck fleet reliability into mine capacity. Technical design and backlog map: [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
+## Video walkthrough
+
+[![Video walkthrough: Which limit to relieve first?](docs/media/video/mine-to-port-planning-portfolio-thumbnail.png)](docs/media/video/mine-to-port-planning-portfolio.mp4)
+
+A 75-second narrated walkthrough of the problem, the network, the LP and fleet reliability method, the Power BI report and the findings ([MP4](docs/media/video/mine-to-port-planning-portfolio.mp4), English subtitles in [SRT](docs/media/video/mine-to-port-planning-portfolio.en.srt) and [VTT](docs/media/video/mine-to-port-planning-portfolio.en.vtt)). The script, with the source of every figure, is in [docs/media/video](docs/media/video/mine-to-port-planning-portfolio-script.md).
+
 ## Business question
 
 How should production from 3 mines, 2 processing plants, one railway and 2 ports be allocated to maximize margin within the contracted iron grade, and which constraint is most worth relieving: mine capacity, rail, port or haul truck fleet availability?
