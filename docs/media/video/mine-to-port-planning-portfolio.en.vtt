@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.345
+Iron ore moves from mine to plant, then by
+rail to port.
+
+00:00:05.532 --> 00:00:08.213
+Which limit should be relieved first?
+
+00:00:08.913 --> 00:00:15.839
+This project models a fictional chain of three
+mines, two plants, a railway and two ports, at
+
+00:00:15.839 --> 00:00:17.329
+Vale's public scale.
+
+00:00:17.400 --> 00:00:19.930
+The truck fleet data is synthetic.
+
+00:00:20.630 --> 00:00:25.006
+A linear program plans an average month within
+iron grade limits.
+
+00:00:25.193 --> 00:00:28.164
+Shadow prices put a value on each constraint.
+
+00:00:28.409 --> 00:00:34.294
+A Weibull fit on truck failures feeds fleet
+availability into mine capacity.
+
+00:00:34.994 --> 00:00:38.952
+The Power BI report shows what ships and what
+binds.
+
+00:00:39.952 --> 00:00:42.095
+High-grade ore binds first.
+
+00:00:42.135 --> 00:00:48.090
+A tonne of mine M1 capacity is worth about
+$70. At the port, $2.
+
+00:00:48.789 --> 00:00:52.580
+Expanding M1 alone stalls once the railway
+fills.
+
+00:00:52.620 --> 00:00:58.598
+Expanding both by 6 Mt a year adds about $35M
+a month.
+
+00:00:59.299 --> 00:01:05.377
+Truck availability needs no new mine. Each
+point adds about $13M a month, until rail
+
+00:01:05.377 --> 00:01:05.811
+fills.
+
+00:01:07.011 --> 00:01:10.001
+Mine-to-Port Planning. Signal & Structure.
+
+00:01:10.041 --> 00:01:14.359
+The network is fictional: the ranking matters,
+not the dollar amounts.
