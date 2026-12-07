@@ -1,0 +1,112 @@
+{
+  "title": "Mine-to-Port Planning | Signal & Structure",
+  "voice_note": "Each scene is one narration take (narration/scene_<id>.mp3 with character timings); each cue is one subtitle. 'caption' overrides the subtitle text. 'hold' adds seconds at the end of a scene.",
+  "scenes": [
+    {
+      "id": "problem",
+      "cues": [
+        {
+          "id": "01",
+          "text": "Iron ore moves from mine to plant, then by rail to port."
+        },
+        {
+          "id": "02",
+          "text": "Which limit should be relieved first?"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "cues": [
+        {
+          "id": "03",
+          "text": "This project models a fictional chain of three mines, two plants, a railway and two ports, at Vale's public scale."
+        },
+        {
+          "id": "04",
+          "text": "The truck fleet data is synthetic."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "cues": [
+        {
+          "id": "05",
+          "text": "A linear program plans an average month within iron grade limits."
+        },
+        {
+          "id": "06",
+          "text": "Shadow prices put a value on each constraint."
+        },
+        {
+          "id": "07",
+          "text": "A Weibull fit on truck failures feeds fleet availability into mine capacity."
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "cues": [
+        {
+          "id": "08",
+          "text": "The Power BI report shows what ships and what binds."
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "bottleneck",
+      "cues": [
+        {
+          "id": "09",
+          "text": "High-grade ore binds first."
+        },
+        {
+          "id": "10",
+          "text": "A tonne of mine M1 capacity is worth about seventy dollars. At the port, two.",
+          "caption": "A tonne of mine M1 capacity is worth about $70. At the port, $2."
+        }
+      ]
+    },
+    {
+      "id": "invest",
+      "cues": [
+        {
+          "id": "11",
+          "text": "Expanding M1 alone stalls once the railway fills."
+        },
+        {
+          "id": "12",
+          "text": "Expanding both by six million tonnes a year adds about thirty-five million dollars a month.",
+          "caption": "Expanding both by 6 Mt a year adds about $35M a month."
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "cues": [
+        {
+          "id": "13",
+          "text": "Truck availability needs no new mine. Each point adds about thirteen million a month, until rail fills.",
+          "caption": "Truck availability needs no new mine. Each point adds about $13M a month, until rail fills."
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "close",
+      "cues": [
+        {
+          "id": "14",
+          "text": "Mine-to-Port Planning. Signal and Structure.",
+          "caption": "Mine-to-Port Planning. Signal & Structure."
+        },
+        {
+          "id": "15",
+          "text": "The network is fictional: the ranking matters, not the dollar amounts."
+        }
+      ]
+    }
+  ]
+}
